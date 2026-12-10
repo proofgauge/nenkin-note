@@ -1,7 +1,7 @@
 // e2e の共通部分: 配布 zip を日本語・空白入りの場所に展開し、ヘッドレス Chrome（CDP直接・依存なし）で file:// として開く
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
-import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module';
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
 const PATHS = require('./paths.js');
 export const SN = PATHS.SN; export const TOOL = PATHS.tool;
@@ -21,7 +21,7 @@ export async function setup(tag) {
   const dir = path.join(base, TOOL.slug + '-v' + ver);
   const html = path.join(dir, TOOL.name + '.html');
   const dlDir = path.join(work, 'downloads'); fs.mkdirSync(dlDir);
-  return { work, dir, html, fileURL: new URL('file://' + encodeURI(html)).href, dlDir };
+  return { work, dir, html, fileURL: pathToFileURL(html).href, dlDir };
 }
 async function waitForDebugger(inst, timeoutMs) {
   const deadline = Date.now() + timeoutMs; let last = '（まだ一度も応答なし）';
