@@ -7,21 +7,21 @@
   const COMMON_YOUGO = ['確定申告', '還付申告', '源泉徴収票', '収入', '所得', '控除', '確定申告書等作成コーナー', 'e-Tax', 'マイナポータル'];
   const TOOLS = {
     shinkoku: {
-      id: 'shinkoku', name: '申告ノート', logo: '申', slug: 'shinkoku-note', version: '0.4.1', key: 'shinkoku-note.v1',
-      what: '年金・個人事業の確定申告の準備',
-      intro: '年金や個人事業の確定申告の準備を、1冊にまとめるノートです。',
-      roles: ['pension', 'business', 'helper'],
-      roleLabel: { helper: '親の申告を手伝う' }, roleHelp: { pension: '年金の源泉徴収票と、届く書類・期限をまとめます', helper: '親の年金の書類をまとめ、手伝う人用の手順書を出します' },
-      tabs: ['home', 'pension', 'business', 'flow', 'docs', 'schedule', 'kc', 'forms', 'guides', 'tebiki', 'result', 'settings'],
-      tabLabel: {},
-      chapters: ['kc-pension', 'kc-business', 'jigyou', 'henko', 'yougo', 'karenda'],
-      forms: ['shushi'],
-      yougoOut: ['給与所得控除', '特定扶養親族', '特定親族特別控除', '配偶者特別控除', '所得金額調整控除', '補填される金額', 'セルフメディケーション税制'],
-      datesOut: ['nencho-certs', 'nencho-submit', 'nencho-dec'],
+      id: 'shinkoku', name: '申告ノート', logo: '申', slug: 'shinkoku-note', version: '0.5.0', key: 'shinkoku-note.v1',
+      what: 'どのノートを使えばいいか',
+      intro: '確定申告の準備を、目的に合わせた5つのノートに分けました。このページで、あなたに合うノートが分かります。',
+      roles: ['pension'],
+      roleLabel: { pension: 'ノートを選ぶ' }, roleHelp: { pension: '' },
+      tabs: ['home', 'settings'],
+      tabLabel: { home: 'ノートを選ぶ' },
+      chapters: [],
+      forms: [],
+      yougoIn: [],
+      datesIn: [],
       nta: false
     },
     iryouhi: {
-      id: 'iryouhi', name: '医療費ノート', logo: '医', slug: 'iryouhi-note', version: '0.1.1', key: 'iryouhi-note.v1',
+      id: 'iryouhi', name: '医療費ノート', logo: '医', slug: 'iryouhi-note', version: '0.1.2', key: 'iryouhi-note.v1',
       what: '医療費控除の準備',
       intro: '1年の医療費をまとめて、医療費控除の準備をするノートです。',
       roles: ['self', 'helper'],
@@ -36,7 +36,7 @@
       nta: true
     },
     nenmatsu: {
-      id: 'nenmatsu', name: '年末調整ノート', logo: '年', slug: 'nenmatsu-note', version: '0.1.1', key: 'nenmatsu-note.v1',
+      id: 'nenmatsu', name: '年末調整ノート', logo: '年', slug: 'nenmatsu-note', version: '0.1.2', key: 'nenmatsu-note.v1',
       what: '会社員の年末調整',
       intro: '会社員の年末調整で、勤務先に出す申告書と、そろえる証明書を確かめるノートです。',
       roles: ['employee'],
@@ -49,8 +49,38 @@
       datesIn: ['salary-slip', 'life-ins', 'quake-ins', 'kokunen', 'housing-2nd', 'nencho-certs', 'nencho-submit', 'nencho-dec'],
       nta: false
     },
+    fukugyo: {
+      id: 'fukugyo', name: '副業ノート', logo: '副', slug: 'fukugyo-note', version: '0.1.0', key: 'fukugyo-note.v1',
+      what: '会社員の副業の確定申告',
+      intro: '会社員が副業の収入を得たときの確定申告を、手引きを見ながら8つの段で終わらせるノートです。ふるさと納税・住宅ローン控除・医療費もここで扱えます。',
+      roles: ['employee'],
+      roleLabel: { employee: '会社員（副業の収入がある）' },
+      roleHelp: { employee: '給与の源泉徴収票と副業の収入を入れると、申告が要るか・何を出すかが分かります' },
+      tabs: ['home', 'ippon', 'work', 'kojo', 'docs', 'kc', 'result', 'tebiki', 'schedule', 'settings'],
+      tabLabel: { work: '給与と副業', kojo: '控除（医療費・ふるさと・住宅ローン）', docs: '書類', kc: '作成コーナー', result: '出したあと', schedule: '期限' },
+      chapters: ['ippon-fukugyo', 'fk-shorui', 'fk-keihi', 'fk-jumin', 'fk-kojo', 'iryou', 'kc-medical', 'fk-nencho', 'fk-machigai', 'fk-faq', 'fk-soudan', 'henko', 'yougo', 'karenda'],
+      forms: [],
+      yougoOut: ['公的年金等控除', '公的年金等の源泉徴収票', '扶養親族等申告書', '特定扶養親族', '特定親族特別控除', '配偶者特別控除', '申告不要制度', '収支内訳書', '青色申告', '開業届', '棚卸高'],
+      datesOut: ['nenkin-etax-reg', 'pension-slip', 'socins-notice', 'kaigyo-deadline', 'aoiro-deadline', 'iryou-notice', 'mnp-iryou'],
+      nta: false
+    },
+    kojin: {
+      id: 'kojin', name: '個人事業ノート', logo: '事', slug: 'kojin-jigyo-note', version: '0.1.0', key: 'kojin-jigyo-note.v1',
+      what: '個人事業（白色申告）の確定申告',
+      intro: '個人事業の人が、売上と経費をまとめて、白色申告の確定申告を8つの段で終わらせるノートです。収支内訳書の転記メモも作れます。',
+      roles: ['business'],
+      roleLabel: { business: '個人事業をしている（白色申告）' },
+      roleHelp: { business: '売上と経費を入れると、収支内訳書の欄ごとの合計と、作成コーナーに入れる数字が出ます' },
+      tabs: ['home', 'ippon', 'business', 'kojo', 'docs', 'kc', 'forms', 'result', 'tebiki', 'schedule', 'settings'],
+      tabLabel: { business: '売上と経費', kojo: '控除（医療費・ふるさと・住宅ローン）', docs: '書類', kc: '作成コーナー', forms: '収支内訳書のメモ', result: '出したあと', schedule: '期限' },
+      chapters: ['ippon-kojin', 'kj-shorui', 'kj-kaigyo', 'kc-business', 'jigyou', 'kj-keihi', 'kj-kojo', 'iryou', 'kc-medical', 'kj-machigai', 'kj-faq', 'kj-soudan', 'henko', 'yougo', 'karenda'],
+      forms: ['shushi'],
+      yougoOut: ['公的年金等控除', '公的年金等の源泉徴収票', '扶養親族等申告書', '特定扶養親族', '特定親族特別控除', '配偶者特別控除', '申告不要制度', '給与所得控除', '所得金額調整控除'],
+      datesOut: ['nenkin-etax-reg', 'pension-slip', 'socins-notice', 'nencho-certs', 'nencho-submit', 'nencho-dec', 'salary-slip', 'kokunen', 'iryou-notice', 'mnp-iryou'],
+      nta: false
+    },
     nenkin: {
-      id: 'nenkin', name: '年金ノート', logo: '金', slug: 'nenkin-note', version: '0.1.0', key: 'nenkin-note.v1',
+      id: 'nenkin', name: '年金ノート', logo: '金', slug: 'nenkin-note', version: '0.1.1', key: 'nenkin-note.v1',
       what: '年金をもらう人の確定申告',
       intro: '年金をもらう人（退職した年・働きながらの人も）の確定申告を、手引きを見ながら8つの段で終わらせるノートです。',
       roles: ['pension', 'helper'],
@@ -66,7 +96,7 @@
     }
   };
   // その画面がどの道具にあるか（ほかの道具の画面へのリンクを押したときの案内に使う）
-  const HOME_OF = { ippon: 'nenkin', work: 'nenkin', medical: 'iryouhi', nencho: 'nenmatsu', pension: 'shinkoku', business: 'shinkoku', docs: 'shinkoku', result: 'shinkoku', guides: 'shinkoku', forms: 'shinkoku', kc: 'shinkoku', flow: 'shinkoku', schedule: 'shinkoku' };
+  const HOME_OF = { ippon: 'nenkin', work: 'fukugyo', kojo: 'fukugyo', medical: 'iryouhi', nencho: 'nenmatsu', pension: 'nenkin', business: 'kojin', docs: 'nenkin', result: 'nenkin', guides: 'iryouhi', forms: 'kojin', kc: 'nenkin', flow: 'nenmatsu', schedule: 'nenkin' };
   function useTool(id) { if (!TOOLS[id]) throw new Error('道具がありません: ' + id); SN.tool = TOOLS[id]; return SN.tool; }
   const T = () => SN.tool;
   function hasTab(tab) { return T().tabs.includes(tab); }

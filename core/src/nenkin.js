@@ -2,7 +2,7 @@
  * 決まりの数字はすべて rules/<年>.json（P-006・P-007・P-008・N-009 など）から読む。個別の相談には答えない（当てはめるだけ）。 */
 (function (G) {
   'use strict';
-  const SN = G.SN = G.SN || {};
+  const SN = G.SN = G.SN || {}; SN.kits = SN.kits || {};
   const U = () => SN.util; const R = () => SN.rules;
   const yen = (n) => n == null ? '（未入力）' : SN.util.yen(n);
   const src = (year, keys) => keys.map((k) => R().source(year, k)).filter(Boolean);
@@ -72,10 +72,10 @@
   function kcMap(v, year, filerId) {
     const n = nums(v, year, filerId); const f = n.f; const out = [];
     const sel = ['「公的年金等」']; if (n.sc.has) sel.push('「給与」'); if (n.zw.has) sel.push('雑所得（業務）'); if (f.retired && f.retired.shinkoku !== 'none') sel.push('「退職金」（退職所得を書くとき）');
-    out.push({ screen: '「申告する所得の選択等」画面', press: '生年月日を入れ、申告する所得に印を付けて「次へ」。', rows: [['印を付ける所得', sel.join('・')]], src: ['NTA-R7-NENKIN-GUIDE', 'KC-KYUYO', 'KC-TAISHOKU'], yo: n.zw.has ? '雑所得（業務）の選び方の言葉は、令和8年分の画面で確かめてください。' : '' });
+    out.push({ screen: '「申告する所得の選択等」画面', press: '生年月日を入れ、申告する所得に印を付けて「次へ」。', rows: [['印を付ける所得', sel.join('・')]], src: ['NTA-R7-NENKIN-GUIDE', 'KC-KYUYO', 'KC-TAISHOKU'], yo: n.zw.has ? '雑所得（業務）の選び方の言葉は、{{年分}}の画面で確かめてください。' : '' });
     for (const [i, s] of n.slips.entries()) out.push({ screen: '「公的年金等の入力」画面（' + (i + 1) + '枚目）', press: '「＋公的年金等を入力する」を押し、源泉徴収票のとおりに入れる。', rows: [['支払者', s.issuer || '（源泉徴収票の支払者）'], ['支払金額', yen(s.paid)], ['源泉徴収税額', yen(s.withheld)], ['社会保険料の金額', yen(s.socIns)]], src: ['NTA-R7-NENKIN-GUIDE', 'NENKIN-GENSEN-MIKATA'] });
-    for (const [i, s] of (f.salaries || []).entries()) out.push({ screen: '「収入・所得の入力」画面 →「給与所得」（' + (i + 1) + '枚目）', press: '給与所得の源泉徴収票のとおりに入れる。年末調整を受けたかどうかは画面の質問に答える。', rows: [['支払者', s.payer || '（勤め先）'], ['支払金額', yen(s.paid)], ['給与所得控除後の金額', s.afterDed == null ? '（空欄なら作成コーナーが計算）' : yen(s.afterDed)], ['源泉徴収税額', yen(s.withheld)], ['社会保険料等の金額', yen(s.socialIns)], ['年末調整', s.nencho === 'done' ? '受けた' : s.nencho === 'none' ? '受けていない' : '（源泉徴収票で確かめる）']], src: ['KC-KYUYO'], yo: '年末調整を受けたかどうかで画面が変わります。令和8年分の画面で確かめてください。' });
-    for (const s of (f.zatsuWork || []).filter((x) => x.income != null)) out.push({ screen: '雑所得（業務）の入力', press: '「業務に該当しますか」には、シルバー人材センターなど人の働きの対価なら「該当する」。', rows: [['支払者', s.payer || '（相手）'], ['収入金額', yen(s.income)], ['必要経費', yen(s.expense)], ['源泉徴収税額', yen(s.withheld)]], src: ['KC-SILVER', 'KC-ZATSU-GYOMU'], yo: '画面の名前と、必要経費の特例の入れ方は、令和8年分の画面で確かめてください。' });
+    for (const [i, s] of (f.salaries || []).entries()) out.push({ screen: '「収入・所得の入力」画面 →「給与所得」（' + (i + 1) + '枚目）', press: '給与所得の源泉徴収票のとおりに入れる。年末調整を受けたかどうかは画面の質問に答える。', rows: [['支払者', s.payer || '（勤め先）'], ['支払金額', yen(s.paid)], ['給与所得控除後の金額', s.afterDed == null ? '（空欄なら作成コーナーが計算）' : yen(s.afterDed)], ['源泉徴収税額', yen(s.withheld)], ['社会保険料等の金額', yen(s.socialIns)], ['年末調整', s.nencho === 'done' ? '受けた' : s.nencho === 'none' ? '受けていない' : '（源泉徴収票で確かめる）']], src: ['KC-KYUYO'], yo: '年末調整を受けたかどうかで画面が変わります。{{年分}}の画面で確かめてください。' });
+    for (const s of (f.zatsuWork || []).filter((x) => x.income != null)) out.push({ screen: '雑所得（業務）の入力', press: '「業務に該当しますか」には、シルバー人材センターなど人の働きの対価なら「該当する」。', rows: [['支払者', s.payer || '（相手）'], ['収入金額', yen(s.income)], ['必要経費', yen(s.expense)], ['源泉徴収税額', yen(s.withheld)]], src: ['KC-SILVER', 'KC-ZATSU-GYOMU'], yo: '画面の名前と、必要経費の特例の入れ方は、{{年分}}の画面で確かめてください。' });
     if (f.retired && f.retired.shinkoku !== 'none') out.push({ screen: '「収入・所得の入力」画面 →「退職所得」', press: '確定申告書を出すときは、退職所得の源泉徴収票の金額も入れる。', rows: [['退職所得の受給に関する申告書', f.retired.shinkoku === 'yes' ? '出した' : f.retired.shinkoku === 'no' ? '出していない（確定申告で精算）' : f.retired.shinkoku === 'none' ? '退職金は無い（この画面は使わない）' : '（勤め先に確かめる）'], ['入れる数字', '退職所得の源泉徴収票の「支払金額」「源泉徴収税額」などを、紙のとおりに']], src: ['KC-TAISHOKU', 'NTA-1420'] });
     const ded = [];
     const direct = f.socialIns.filter((s) => s.how === 'direct' && s.amount != null); if (direct.length) ded.push(['社会保険料控除（自分で払った分）', direct.map((s) => SN.model.SOCINS[s.kind] + ' ' + yen(s.amount)).join('、')]);
@@ -86,7 +86,8 @@
     out.push({ screen: '「計算結果の確認」画面', press: '還付なら「還付方法等の入力」、納付なら「納付方法等の入力」へ。', rows: [['このノートの目安（1年の所得の合計）', yen(SN.tax.sogo(year, v, filerId).value)]], src: ['NTA-R7-NENKIN-GUIDE'] });
     out.push({ screen: '「マイナンバーの入力」画面', press: 'マイナンバーはこの画面で直接入れる（このノートには書かない）。', rows: [], src: ['NTA-R7-NENKIN-GUIDE'] });
     out.push({ screen: '送信または印刷', press: 'e-Tax なら送信して「送信結果の確認」。紙で出すなら「申告書等印刷」。', rows: [], src: ['NTA-R7-NENKIN-GUIDE', 'NTA-TEBIKI-TEISHUTSU'] });
-    return out;
+    const F = (x) => SN.rules.fill(year, x);
+    return out.map((x) => Object.assign({}, x, { screen: F(x.screen), press: F(x.press), yo: F(x.yo), rows: x.rows.map(([a, b]) => [F(a), F(b)]) }));
   }
 
   // ---- 一本道（8つの段）。done は入れた中身か「済み」の印で決まる
@@ -115,5 +116,7 @@
       return out;
     };
   }
-  SN.nenkin = { nums, hantei, DOCS, docs, kcMap, IPPON, ippon };
+  const TAB = { hantei: ['ippon', 'ip-hantei'], shorui: ['docs'], kazu: ['pension'], houhou: ['ippon', 'ip-houhou'], kc: ['kc'], teishutsu: ['result'], nofu: ['ippon', 'ip-nofu'], hokan: ['ippon', 'ip-hokan'] };
+  const HINT = { hantei: '年金の額と、働いた収入から、申告が要るかが分かります', shorui: 'その人に要る書類だけが並びます', kazu: '源泉徴収票の数字を、同じ名前の欄に写します', houhou: 'スマホで送る・印刷して郵送・税務署に持っていく、から1つ選びます', kc: '作成コーナーの画面ごとに、入れる数字を見ながら入力します', teishutsu: '出した日を書くと、来年このノートを開いたとき最初に出ます', nofu: '戻るお金・納めるお金を確かめます', hokan: '申告書の控えと、数字の元の書類をしまいます' };
+  SN.kits.nenkin = SN.nenkin = { id: 'nenkin', nums, hantei, DOCS, docs, kcMap, IPPON, ippon, TAB, HINT, chapter: 'ippon-nenkin', UI: { chapter: 'ippon-nenkin', hanteiTitle: '所得税の確定申告が要る？', retire: true, pension: true, kazuButtons: [['pension', '年金の数字'], ['work', '仕事の収入']] } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

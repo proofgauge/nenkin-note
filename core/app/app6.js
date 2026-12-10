@@ -22,11 +22,17 @@
   // ---- 医療費ノート・年末調整ノート: ほかの道具の記録が入っているファイルのとき
   function otherNotice() {
     const { V } = S(); if (tool === 'shinkoku') return '';
-    const c = M.contents(V); const w = [];
-    if (c.pension) w.push('年金'); if (c.business) w.push('売上・経費');
-    if (tool === 'iryouhi' && c.nencho) w.push('年末調整'); if (tool === 'nenmatsu' && c.medical) w.push('医療費');
+    const c = M.contents(V); const w = []; const where = new Set();
+    const has = (t) => SN.tools.hasTab(t);
+    const add = (label, ...notes) => { w.push(label); for (const n of notes) where.add(n); };
+    if (c.pension && tool !== 'nenkin') add('年金', 'nenkin');
+    if (c.business && tool !== 'kojin') add('売上・経費', 'kojin');
+    if ((c.salary || c.side) && !['nenkin', 'fukugyo'].includes(tool)) add('給与・副業', 'fukugyo');
+    if (c.nencho && tool !== 'nenmatsu') add('年末調整', 'nenmatsu');
+    if (c.medical && tool === 'nenmatsu') add('医療費', 'iryouhi');
+    if ((c.furusato || c.housing) && !['fukugyo', 'kojin'].includes(tool)) add('ふるさと納税・住宅ローン', 'fukugyo');
     if (!w.length) return '';
-    return '<p class="muted" id="other-notice">このファイルには、' + E(w.join('・')) + 'の記録も入っています。このノートでは使いませんが、消さずに残しています（' + E(c.medical && tool === 'nenmatsu' ? TL.nm('iryouhi') + '・' : '') + E(TL.nm('shinkoku')) + 'で開くと見られます）。</p>';
+    return '<p class="muted" id="other-notice">このファイルには、' + E(w.join('・')) + 'の記録も入っています。このノートでは使いませんが、消さずに残しています（' + E(Array.from(where).map((k) => TL.nm(k)).join('・')) + 'で開くと見られます）。</p>';
   }
   // ---- 申告ノート: 医療費控除（医療費ノートのファイルを取り込む）
   function medCard() {
@@ -46,8 +52,8 @@
   }
   // ---- 医療費ノート: 申告ノートへ渡す
   function handoffCard() {
-    return '<div class="card" id="handoff"><h3>申告ノートで使うとき</h3><p>年金や個人事業の申告もする人は、このノートを「ファイルに保存」して、' + E(TL.nm('shinkoku')) + 'の「作成コーナーの入力」→「医療費ノートのファイルを取り込む」で読み込みます。医療費控除の数字がそのまま入ります。</p>' +
-      '<button class="btn sec" data-act="savejson">ファイルに保存（申告ノートで取り込む用）</button></div>';
+    return '<div class="card" id="handoff"><h3>確定申告のノートで使うとき</h3><p>医療費控除のために確定申告をする人は、このノートを「ファイルに保存」して、' + E(TL.nm('nenkin')) + '・' + E(TL.nm('fukugyo')) + '・' + E(TL.nm('kojin')) + 'の「医療費ノートのファイルを取り込む」で読み込みます。医療費控除の数字がそのまま入ります。</p>' +
+      '<button class="btn sec" data-act="savejson">ファイルに保存（確定申告のノートで取り込む用）</button></div>';
   }
   // ---- 医療費ノート・年末調整ノート: 「出したあと」の画面が無いので、鍵（出し終わったら変えないように）は設定に置く
   function lockCard() {

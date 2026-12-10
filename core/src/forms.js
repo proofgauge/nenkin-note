@@ -49,7 +49,7 @@
     const pages = selfmedPages(v, year, filerId, img);
     const css = '@page{size:A4;margin:0}body{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;color:#000}.bar{font:16px/1.6 sans-serif;padding:12px;background:#fff8d6;border-bottom:2px solid #b38f00}@media print{.bar{display:none}}.sheet{position:relative;width:210mm;height:297mm;overflow:hidden;page-break-after:always}.bg{position:absolute;inset:0;width:100%;height:100%}.t{position:absolute;display:flex;align-items:center;font-size:3.1mm;line-height:1.1;overflow:hidden;white-space:nowrap;color:#0a2a8a}.num{justify-content:flex-end;font-family:sans-serif}.year{justify-content:flex-end;font-size:6mm}.name{font-size:4.2mm}.chk{justify-content:center;font-size:4.5mm;font-weight:bold}';
     return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>セルフメディケーション税制の明細書（' + E(U().wareki(year)) + '分）</title><style>' + css + '</style></head><body>' +
-      '<div class="bar"><b>国税庁の様式「セルフメディケーション税制の明細書」</b>に、申告ノートで入れた内容を重ねたものです。印刷して中身を確かめてから使ってください。<br>出典：国税庁ホームページ（https://www.nta.go.jp/taxes/shiraberu/shinkoku/yoshiki/01/shinkokusho/pdf/r04/016.pdf）を加工して作成。国税庁が作ったものではありません。納税地は空けてあります（手で書いてください）。' + (pages.length > 1 ? '<br><b>18行を超えたので ' + pages.length + ' 枚に分けました。計算（3 控除額の計算）は最後の1枚に全体の合計で書いてあります。</b>' : '') + '</div>' + pages.join('') + '</body></html>';
+      '<div class="bar"><b>国税庁の様式「セルフメディケーション税制の明細書」</b>に、このノートで入れた内容を重ねたものです。印刷して中身を確かめてから使ってください。<br>出典：国税庁ホームページ（https://www.nta.go.jp/taxes/shiraberu/shinkoku/yoshiki/01/shinkokusho/pdf/r04/016.pdf）を加工して作成。国税庁が作ったものではありません。納税地は空けてあります（手で書いてください）。' + (pages.length > 1 ? '<br><b>18行を超えたので ' + pages.length + ' 枚に分けました。計算（3 控除額の計算）は最後の1枚に全体の合計で書いてあります。</b>' : '') + '</div>' + pages.join('') + '</body></html>';
   }
   // ---- 作成コーナーの入力順ガイド
   function kcValues(v, year, filerId) {
@@ -99,7 +99,7 @@
     const calc = [['④', '計（①＋②＋③）', L['4']], ['⑦', '小計（⑤＋⑥）', L['7']], ['⑨', '差引原価（⑦−⑧）', L['9']], ['⑩', '差引金額（④−⑨）', L['10']], ['⑰', '小計（その他の経費の合計）', L['17']], ['⑱', '経費計', L['18']], ['⑲', '専従者控除前の所得金額（⑩−⑱）', L['19']], ['⑳', '専従者控除', L['20']], ['㉑', '所得金額（⑲−⑳）', L['21']]];
     let h = '<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>収支内訳書の転記メモ</title><style>body{font:18px/1.6 sans-serif;max-width:46em;margin:1em auto;padding:0 1em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #444;padding:.3em .5em}td.n{text-align:right;font-variant-numeric:tabular-nums}.note{border:2px dashed #a60;padding:.5em;background:#fff8e6}</style></head><body>';
     h += '<h1>収支内訳書（一般用）の転記メモ（' + E(U().wareki(year)) + '分' + (p ? '・' + E(p.label) : '') + '）</h1>';
-    h += '<p class="note"><b>これは国税庁の様式ではありません。</b>国税庁の「収支内訳書（一般用）」（' + E(SN.rules.source(year, 'NTA-SHUSHI-FORM').url) + '）や作成コーナーに書き写すためのメモです。欄の番号は令和7年分の様式で確かめたものです。</p>';
+    h += '<p class="note"><b>これは国税庁の様式ではありません。</b>国税庁の「収支内訳書（一般用）」（' + E(SN.rules.source(year, 'NTA-SHUSHI-FORM').url) + '）や作成コーナーに書き写すためのメモです。欄の番号は' + E(SN.rules.fill(year, '{{画面基準}}')) + 'の様式で確かめたものです。</p>';
     h += '<table><tr><th>欄</th><th>項目</th><th>金額</th></tr>' + rows.concat(calc).filter((r) => r[2] || ['④', '⑱', '㉑'].includes(r[0])).map((r) => '<tr><td>' + E(r[0]) + '</td><td>' + E(r[1]) + '</td><td class="n">' + y(r[2]) + '</td></tr>').join('');
     for (const s of b.free) h += '<tr><td>' + E(s.mark) + '</td><td>' + E(s.account) + '（空き欄に科目名を書く）</td><td class="n">' + y(s.amount) + '</td></tr>';
     h += '</table>';

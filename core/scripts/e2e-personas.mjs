@@ -6,6 +6,8 @@ import { setup, launch, connect, stopChrome, sleep, root, TOOL } from './e2e-lib
 const T = TOOL.id;
 // 年金ノートは一本道を3人で最後まで進める専用のスクリプト（e2e-nenkin.mjs）で記録する
 if (T === 'nenkin') { process.argv.push('--trial', process.argv[2] || 'run'); await import('./e2e-nenkin.mjs'); }
+else if (T === 'fukugyo' || T === 'kojin') { process.argv.push('--trial', process.argv[2] || 'run'); await import('./e2e-kits.mjs'); }
+else if (T === 'shinkoku') { process.argv.push('--trial', process.argv[2] || 'run'); await import('./e2e-chooser.mjs'); }
 const round = process.argv[2] || 'run';
 const outDir = path.join(root, 'docs', 'ux_trial'); fs.mkdirSync(outDir, { recursive: true });
 // 「医療費控除」は広く知られた名前なので数えない。「収支内訳書」や作成コーナーの画面の言葉は、国の書類・画面の名前なので、そのまま見せる（別に記録）

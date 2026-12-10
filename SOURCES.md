@@ -38,7 +38,13 @@
 | N-009 | 給与所得控除額と給与所得の金額（令和8年分）（table=2200000,fixed,740000,3600000,rate,0.3,80000,6600000,rate,0.2,440000,8500000,rate,0.1,1100000,,fixed,1950000, special=741000,zero,2191000,minus,740000,2193000,flat,1451000,2196000,flat,1453000,2200000,flat,1456000, round4000Below=6600000） | 要確認: 660万円未満は別表第五の表と1,000円未満の違いが出ることがあります。源泉徴収票の「給与所得控除後の金額」が書いてあればそれが正しい額です。 | NTA-1410, NENCHO-R8-CHANGES |
 | P-006 | 所得金額調整控除（給与と年金の両方がある人）（cap=100000, base=100000） | 確認済み | KC-CHOSEI, NTA-1411 |
 | P-007 | 公的年金等に係る申告不要制度の3つの条件（pensionMax=4000000, otherIncomeMax=200000） | 確認済み | KC-FUYOU-SEIDO, NTA-1600 |
-| P-008 | 家内労働者等の必要経費の最低保障（令和8年分は69万円）（minimum=690000） | 要確認: 給与の収入もある人は最低保障の額が変わります。当てはまるかと額は、国税庁の案内で確かめてください。 | NENCHO-R8-CHANGES, KC-SILVER |
+| P-008 | 家内労働者等の必要経費の最低保障（令和8年分は69万円）（minimum=690000, withSalaryNone=true） | 要確認: 案内の本文は令和7年分（65万円）。令和8年分は最低額を69万円に読み替えて計算しているので、令和8年分の案内で確かめる | NENCHO-R8-CHANGES, KC-SILVER, KC-KANAI, KC-KANAI-NYURYOKU |
+| K-001 | 給与所得者が確定申告をしなければならない場合（副業など）（salaryMax=20000000, otherIncomeMax=200000, selfMax=1500000） | 確認済み | NTA-1900, KC-KYUYO-HITSUYO |
+| K-002 | ふるさと納税: ワンストップ特例と寄附金控除（maxCities=5, floor=2000, limitRate=0.4, deadlineMonthDay=01-10） | 要確認: 期限の1月10日は自治体の案内で確かめる。住民税の控除額はこのノートでは計算しない | NTA-1155, SOUMU-FURU-NAGARE, KC-FURU-NYURYOKU, FURU-1007 |
+| K-003 | 住宅ローン控除（1年目）の確定申告と必要書類（） | 要確認: 控除の要件・限度額は住宅の種類と入居年で違う。作成コーナーの入力と国税庁の案内で確かめる | NTA-1211-1, NTA-KURASHI-HOME, KC-JUTAKU, NTA-1210 |
+| K-004 | 業務に係る雑所得の書類の保存（recordMin=3000000, years=5） | 確認済み | NTA-2080-COPY, KC-SHIRO-KICHO |
+| K-005 | 副業分の住民税の徴収方法（） | 要確認: 例外の扱いは市区町村ごとに違う | KC-JUMIN-CHOSHU, ETAX-FAQ-JUMIN, CITY-FUTSU-BUNKYO, NTA-TEBIKI-JUMIN |
+| K-006 | 事業所得と業務に係る雑所得の区分（ref=3000000） | 要確認: 通達の本文を直接確認できていない（検索の要約）。国税庁の案内で確かめる | NTA-ZATSU-KUBUN, KC-JIGYO, KC-ZATSU-KEISAN |
 
 ### 日付
 
@@ -62,6 +68,9 @@
 | nencho-dec | 年末調整（その年最後の給与などで1年分の税金を精算） | 2026-12-01〜2026-12-31 | 目安 | NENCHO-R8-CHANGES |
 | kaigyo-deadline | 令和8年に開業した人の開業届（個人事業の開廃業等届出書）の期限 | 2027-03-15 | 公式 | NTA-2090 |
 | aoiro-deadline | 令和9年分から青色申告にしたい人の申請（青色申告承認申請書）の期限 | 2027-03-15 | 公式 | NTA-2090 |
+| onestop-deadline | ふるさと納税のワンストップ特例の申請書が、寄附先の自治体に届く期限 | 2027-01-10 | 目安 | FURU-1007 |
+| furusato-cert | ふるさと納税の寄附金受領証明書が届く（確定申告に使う） | — | 要確認 | SOUMU-FURU-NAGARE |
+| housing-loan-cert | 住宅ローンの年末残高等証明書が金融機関から届く（1年目は確定申告に使う） | — | 要確認 | NTA-1211-1 |
 
 ### 年末調整か確定申告か
 
@@ -184,3 +193,32 @@
 | NENKIN-GENSEN-LOST | 公的年金等の源泉徴収票をなくしたとき（日本年金機構） | https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html | 国税庁などのページで直接 |
 | NENKIN-FUYOU | 令和9年分「公的年金等の受給者の扶養親族等申告書」の紙の提出方法（日本年金機構） | https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/fuyo/2027fuyoukami.html | 国税庁などのページで直接 |
 | NENKIN-FUYOU-FAQ | 扶養親族等申告書が送付されてきたが、必ず提出は必要か（日本年金機構 Q&A） | https://www.nenkin.go.jp/section/faq/jukyu/jukyushatodoke/rourei/fuyoushinkoku/teishutsu/20140421-01.html | 国税庁などのページで直接 |
+| KC-KYUYO-HITSUYO | 【作成コーナー】給与所得者で確定申告が必要な人とは（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat213/scid1534.html | 国税庁などのページで直接 |
+| KC-KYUYO-MIKAN | 【作成コーナー】年末調整未済の方が源泉徴収票に記載された控除を入力する方法（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat213/scid1535.html | 国税庁などのページで直接 |
+| KC-KYUYO-ARU | 【作成コーナー】給料、賃金、賞与などの収入がある場合（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid002.html | 国税庁などのページで直接 |
+| KC-NET-TORIHIKI | 【作成コーナー】ネットオークションやフリーマーケットアプリなどを利用した個人取引による収入がある場合（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1517.html | 国税庁などのページで直接 |
+| KC-GENKOU | 【作成コーナー】原稿料、講演料、印税、放送出演料などの収入がある場合（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1514.html | 国税庁などのページで直接 |
+| KC-ZATSU | 【作成コーナー】雑所得とは（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1537.html | 国税庁などのページで直接 |
+| KC-ZATSU-KEISAN | 【作成コーナー】雑所得の計算方法（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1538.html | 国税庁などのページで直接 |
+| KC-KANAI | 【作成コーナー】家内労働者等の必要経費の特例（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1544.html | 国税庁などのページで直接 |
+| KC-KANAI-NYURYOKU | 【作成コーナー】家内労働者等の必要経費の特例の適用を受けるための入力方法（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid2506.html | 国税庁などのページで直接 |
+| KC-JUTAKU | 【作成コーナー】住宅をローンで購入した場合（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1573.html | 国税庁などのページで直接 |
+| KC-IRYO-NYURYOKU | 【作成コーナー】医療費や医薬品の購入費を支払った場合（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1564.html | 国税庁などのページで直接 |
+| KC-FURU-NYURYOKU | 【作成コーナー】ふるさと納税をした場合（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1572.html | 国税庁などのページで直接 |
+| KC-FURU-TOKUSAN | 【作成コーナー】ふるさと納税の謝礼として特産品を受け取った場合（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1509.html | 国税庁などのページで直接 |
+| KC-JUMIN-ZEI | 【作成コーナー】市町村民税・都道府県民税を支払った場合（控除の対象にならない）（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1574.html | 国税庁などのページで直接 |
+| KC-MACHIGAI | 【作成コーナー】申告の内容を間違えていた場合の手続（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat20/scid053.html | 国税庁などのページで直接 |
+| KC-JIGYO | 【作成コーナー】事業所得とは（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat210/scid1521.html | 国税庁などのページで直接 |
+| KC-JIGYO-KEISAN | 【作成コーナー】事業所得の計算方法（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat210/scid1522.html | 国税庁などのページで直接 |
+| KC-SHIRO-KICHO | 【作成コーナー】白色申告者の記帳・帳簿等保存制度（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/aoiroshinkoku/sonota/scid1772.html | 国税庁などのページで直接 |
+| KC-SHUSHI-2 | 【作成コーナー】2つ以上の収支内訳書を作成する場合（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/aoiroshinkoku/sonota/scid1774.html | 国税庁などのページで直接 |
+| KC-JUMIN-CHOSHU | 【作成コーナー】住民税の徴収方法の選択（令和７年分申告）（令和7年分） | https://www.keisan.nta.go.jp/r7yokuaru_sp/socat1/scid0144.html | 検索結果に載った本文で確認（ページ自体は直接開いていません） |
+| ETAX-FAQ-JUMIN | e-Tax・作成コーナー よくある質問「作成コーナーで『住民税等に関する事項』を入力したい」 | https://www.e-tax.nta.go.jp/toiawase/faq/nyuryoku/21.htm | 検索結果に載った本文で確認 |
+| SOUMU-FURU-NAGARE | 総務省 ふるさと納税の流れ（ワンストップ特例は確定申告が不要な給与所得者等で5団体以内） | https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/procedure.html | 検索結果に載った本文で確認 |
+| FURU-1007 | ワンストップ特例申請書の提出期限は寄附の翌年1月10日必着（自治体の案内の一例） | https://www.city.kagoshima.lg.jp/faq-kurashi/shiminzei/q169.html | 検索結果に載った本文で確認（自治体の案内） |
+| NTA-1211-1 | No.1211-1 住宅の新築等をし、令和4年以降に居住の用に供した場合（住宅借入金等特別控除） | https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm | 検索結果に載った本文で確認（国税庁は503） |
+| NTA-KURASHI-HOME | 国税庁 暮らしの税情報「マイホームを持ったとき」（確定申告の際に必要な書類） | https://www.nta.go.jp/publication/pamph/koho/kurashi/html/05_1.htm | 検索結果に載った本文で確認（国税庁は503） |
+| NTA-2080-COPY | No.2080 白色申告者の記帳・帳簿等保存制度（業務に係る雑所得は前々年の収入が300万円を超えると書類を5年保存） | https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm | 検索結果に載った本文で確認（国税庁は503） |
+| NTA-ZATSU-KUBUN | 所得税基本通達の一部改正（事業所得と業務に係る雑所得の区分。令和4年10月） | https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/221007/pdf/02.pdf | 検索結果の要約で確認（本文は読んでいません） |
+| CITY-JUMIN-SAITAMA | さいたま市「副業の所得が20万円以下の場合でも申告は必要ですか？」（市の案内の一例。住民税は20万円以下でも原則申告） | https://www.city.saitama.lg.jp/001/153/004/002/001/002/p094059.html | 検索結果に載った本文で確認（市の案内の一例。住んでいる市区町村で確かめる） |
+| CITY-FUTSU-BUNKYO | 文京区「副業がある場合の徴収方法について」（第二表の「自分で納付」。例外あり） | https://www.city.bunkyo.lg.jp/b008/p000363.html | 検索結果に載った本文で確認（区の案内の一例） |

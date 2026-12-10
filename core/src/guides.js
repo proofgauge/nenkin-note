@@ -2,7 +2,7 @@
 (function (G) {
   'use strict';
   const SN = G.SN = G.SN || {};
-  const E = (s) => SN.util.esc(s);
+  const E = (s) => SN.util.esc(SN.rules.fill(null, s)); // {{年分}} などは、いちばん新しい規則ファイルで埋める
   function md(iso) { if (!iso) return '（時期は要確認）'; const [y, m, d] = iso.split('-').map(Number); return y + '年' + m + '月' + d + '日'; }
   function dt(rs, id) { return rs.dates.find((d) => d.id === id) || {}; }
   function S(year, keys) { return keys.map((k) => SN.rules.source(year, k)).filter(Boolean); }
@@ -16,7 +16,7 @@
       { k: 'pen-slip', when: md(slip.date) + 'ごろ（' + slip.kind + '）', text: '「公的年金等の源泉徴収票」が届きます。' + loc('公的年金等の源泉徴収票') + '届いたら「書類」で受け取り済みにし、「年金」に支払金額と源泉徴収税額を書き写します。', sources: S(year, ['SHOTOKU-226', 'NTA-GENSEN-FAQ']) },
       { k: 'socins', when: 'いつでも', text: '介護保険料・後期高齢者医療保険料などを口座振替や納付書で払った人は、その金額の分かる書類も集めます（年金から引かれた分は源泉徴収票に載っています）。届く時期は市区町村によって違います（要確認）。', sources: S(year, ['NTA-1130']) },
       { k: 'mnp', when: md(mnp.date) + '以降', text: 'マイナンバーカードを使う人は、マイナポータル連携で医療費の情報をまとめて取り込めます。ただし、マイナポータルの医療費情報はファイルとして取り出せないので、このノートには入りません。連携で入らない分（交通費や、反映されていない領収書）だけを、このノートの集計フォームで追加します。', sources: S(year, ['NTA-MNP', 'MYNA-4998']) },
-      { k: 'export', when: '申告の前', text: '「書き出す」で、国税庁の医療費集計フォーム（Excel）を保存します。確定申告書等作成コーナーの医療費控除の画面で「医療費集計フォームを読み込む」を選んで、そのファイルを読み込みます。※令和8年分の作成コーナーでこのファイルが読み込めるかは、公開後に確かめる必要があります（要確認）。', sources: S(year, ['NTA-IRYOU-INPUT', 'NTA-SHUKEI']), level: '要確認' },
+      { k: 'export', when: '申告の前', text: '「書き出す」で、国税庁の医療費集計フォーム（Excel）を保存します。確定申告書等作成コーナーの医療費控除の画面で「医療費集計フォームを読み込む」を選んで、そのファイルを読み込みます。※{{年分}}の作成コーナーでこのファイルが読み込めるかは、公開後に確かめる必要があります（要確認）。', sources: S(year, ['NTA-IRYOU-INPUT', 'NTA-SHUKEI']), level: '要確認' },
       { k: 'kc-day', when: '申告の日', text: '国税庁の「確定申告書等作成コーナー」で申告書を作ります。マイナンバーや、マイナンバーカードの暗証番号は、国の画面（作成コーナー・e-Tax・マイナポータル）にだけ入力します。このノートや紙のメモには書きません。暗証番号を忘れたら、コンビニ等で初期化できる場合があります。', sources: S(year, ['NTA-PC-GUIDE', 'ETAX-PIN']) },
       { k: 'period', when: md(fp.date) + '〜' + md(fp.dateEnd), text: '確定申告の期間です。税金が戻るだけの申告（還付申告）は ' + md(rf.date) + ' から出せます。e-Tax で送るか、印刷して郵送・持参します。', sources: S(year, [fp.source, rf.source].filter(Boolean)) },
       { k: 'after', when: '出したあと', text: 'このノートの「結果」に、出した日・出し方・戻る金額を書いておきます。来年このノートを開くと、去年の結果が最初に出ます。', sources: [] },
@@ -59,7 +59,7 @@
     return steps.filter((st) => keep.includes(st.k)).map((st) => {
       if (st.k === 'docs') return Object.assign({}, st, { text: who + 'さんと一緒に、医療費の領収書と「医療費のお知らせ」を入れておく袋（箱）を1つ決めます。「親に渡す準備メモ」も印刷して渡せます。' });
       if (st.k === 'family') return Object.assign({}, st, { text: '同じ家計の家族の医療費は、まとめて1人が申告できます。このノートの「設定」の「家族」に足して、だれの医療費かを選んで入れます。家族の医療費情報をマイナポータル連携で取る方法は、出典のマイナポータルの案内を見てください。' });
-      if (st.k === 'after') return Object.assign({}, st, { text: 'このノートのファイルを保存して取っておきます。年金や個人事業の申告もする人は、そのファイルを「申告ノート」で取り込むと、医療費控除の数字がそのまま使えます。' });
+      if (st.k === 'after') return Object.assign({}, st, { text: 'このノートのファイルを保存して取っておきます。確定申告もする人は、そのファイルを「年金ノート」「副業ノート」「個人事業ノート」で取り込むと、医療費控除の数字がそのまま使えます。' });
       return st;
     });
   }

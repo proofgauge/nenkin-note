@@ -51,9 +51,17 @@
     const list = ((f && f.zatsuWork) || []).filter((x) => x.income != null);
     const p8 = (R().rule(year, 'P-008') || { params: { minimum: 690000 } }).params;
     let income = 0, expense = 0, withheld = 0; const notes = [];
+    const sal = salaryCalc(year, f); const salPaid = sal.has ? sal.paid : 0; const salDed = sal.has && sal.shotoku != null ? Math.max(0, sal.paid - sal.shotoku) : 0;
     for (const x of list) {
       let ex = x.expense || 0;
-      if (x.kind === 'silver' && x.useMin) { const m = Math.min(x.income, p8.minimum); if (ex < m) { ex = m; notes.push((x.payer || 'シルバー人材センター') + ': 必要経費を最低保障の ' + SN.util.yen(m) + ' で計算（要確認）'); } }
+      if ((x.kind === 'silver' || x.kind === 'kanai') && x.useMin) {
+        const who = x.payer || (x.kind === 'silver' ? 'シルバー人材センター' : '家内労働');
+        if (salPaid >= p8.minimum) notes.push(who + ': 給与の収入が最低額（' + SN.util.yen(p8.minimum) + '）以上のため、必要経費の特例は使えません（実際の必要経費で計算）。');
+        else {
+          const floor = Math.min(x.income, Math.max(0, p8.minimum - salDed));
+          if (ex < floor) { ex = floor; notes.push(who + ': 必要経費を特例の最低額 ' + SN.util.yen(floor) + ' で計算' + (salPaid ? '（給与があるため ' + SN.util.yen(p8.minimum) + ' − 給与所得控除額 ' + SN.util.yen(salDed) + '）' : '') + '（要確認）。'); }
+        }
+      }
       income += x.income; expense += ex; withheld += x.withheld || 0;
     }
     return { has: list.length > 0, income, expense, shotoku: Math.max(0, income - expense), withheld, notes };

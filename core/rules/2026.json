@@ -402,6 +402,181 @@
    "title": "扶養親族等申告書が送付されてきたが、必ず提出は必要か（日本年金機構 Q&A）",
    "url": "https://www.nenkin.go.jp/section/faq/jukyu/jukyushatodoke/rourei/fuyoushinkoku/teishutsu/20140421-01.html",
    "retrieved": "2026-12-10"
+  },
+  "KC-KYUYO-HITSUYO": {
+   "title": "【作成コーナー】給与所得者で確定申告が必要な人とは",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat213/scid1534.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-KYUYO-MIKAN": {
+   "title": "【作成コーナー】年末調整未済の方が源泉徴収票に記載された控除を入力する方法",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat213/scid1535.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-KYUYO-ARU": {
+   "title": "【作成コーナー】給料、賃金、賞与などの収入がある場合",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid002.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-NET-TORIHIKI": {
+   "title": "【作成コーナー】ネットオークションやフリーマーケットアプリなどを利用した個人取引による収入がある場合",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1517.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-GENKOU": {
+   "title": "【作成コーナー】原稿料、講演料、印税、放送出演料などの収入がある場合",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1514.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-ZATSU": {
+   "title": "【作成コーナー】雑所得とは",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1537.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-ZATSU-KEISAN": {
+   "title": "【作成コーナー】雑所得の計算方法",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1538.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-KANAI": {
+   "title": "【作成コーナー】家内労働者等の必要経費の特例",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid1544.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-KANAI-NYURYOKU": {
+   "title": "【作成コーナー】家内労働者等の必要経費の特例の適用を受けるための入力方法",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat214/scid2506.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-JUTAKU": {
+   "title": "【作成コーナー】住宅をローンで購入した場合",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1573.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-IRYO-NYURYOKU": {
+   "title": "【作成コーナー】医療費や医薬品の購入費を支払った場合",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1564.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-FURU-NYURYOKU": {
+   "title": "【作成コーナー】ふるさと納税をした場合",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1572.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-FURU-TOKUSAN": {
+   "title": "【作成コーナー】ふるさと納税の謝礼として特産品を受け取った場合",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat21e/scid1509.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-JUMIN-ZEI": {
+   "title": "【作成コーナー】市町村民税・都道府県民税を支払った場合（控除の対象にならない）",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat22/cat22d/scid1574.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-MACHIGAI": {
+   "title": "【作成コーナー】申告の内容を間違えていた場合の手続",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat20/scid053.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-JIGYO": {
+   "title": "【作成コーナー】事業所得とは",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat210/scid1521.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-JIGYO-KEISAN": {
+   "title": "【作成コーナー】事業所得の計算方法",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/cat2/cat21/cat210/scid1522.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-SHIRO-KICHO": {
+   "title": "【作成コーナー】白色申告者の記帳・帳簿等保存制度",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/aoiroshinkoku/sonota/scid1772.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-SHUSHI-2": {
+   "title": "【作成コーナー】2つ以上の収支内訳書を作成する場合",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/aoiroshinkoku/sonota/scid1774.html",
+   "asOf": "令和7年分",
+   "retrieved": "2026-12-10"
+  },
+  "KC-JUMIN-CHOSHU": {
+   "title": "【作成コーナー】住民税の徴収方法の選択（令和７年分申告）",
+   "url": "https://www.keisan.nta.go.jp/r7yokuaru_sp/socat1/scid0144.html",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認（ページ自体は直接開いていません）",
+   "asOf": "令和7年分"
+  },
+  "ETAX-FAQ-JUMIN": {
+   "title": "e-Tax・作成コーナー よくある質問「作成コーナーで『住民税等に関する事項』を入力したい」",
+   "url": "https://www.e-tax.nta.go.jp/toiawase/faq/nyuryoku/21.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認"
+  },
+  "SOUMU-FURU-NAGARE": {
+   "title": "総務省 ふるさと納税の流れ（ワンストップ特例は確定申告が不要な給与所得者等で5団体以内）",
+   "url": "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/procedure.html",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認"
+  },
+  "FURU-1007": {
+   "title": "ワンストップ特例申請書の提出期限は寄附の翌年1月10日必着（自治体の案内の一例）",
+   "url": "https://www.city.kagoshima.lg.jp/faq-kurashi/shiminzei/q169.html",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認（自治体の案内）"
+  },
+  "NTA-1211-1": {
+   "title": "No.1211-1 住宅の新築等をし、令和4年以降に居住の用に供した場合（住宅借入金等特別控除）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1211-1.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認（国税庁は503）"
+  },
+  "NTA-KURASHI-HOME": {
+   "title": "国税庁 暮らしの税情報「マイホームを持ったとき」（確定申告の際に必要な書類）",
+   "url": "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/05_1.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認（国税庁は503）"
+  },
+  "NTA-2080-COPY": {
+   "title": "No.2080 白色申告者の記帳・帳簿等保存制度（業務に係る雑所得は前々年の収入が300万円を超えると書類を5年保存）",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認（国税庁は503）"
+  },
+  "NTA-ZATSU-KUBUN": {
+   "title": "所得税基本通達の一部改正（事業所得と業務に係る雑所得の区分。令和4年10月）",
+   "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/221007/pdf/02.pdf",
+   "retrieved": "2026-12-10",
+   "via": "検索結果の要約で確認（本文は読んでいません）"
+  },
+  "CITY-JUMIN-SAITAMA": {
+   "title": "さいたま市「副業の所得が20万円以下の場合でも申告は必要ですか？」（市の案内の一例。住民税は20万円以下でも原則申告）",
+   "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p094059.html",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認（市の案内の一例。住んでいる市区町村で確かめる）"
+  },
+  "CITY-FUTSU-BUNKYO": {
+   "title": "文京区「副業がある場合の徴収方法について」（第二表の「自分で納付」。例外あり）",
+   "url": "https://www.city.bunkyo.lg.jp/b008/p000363.html",
+   "retrieved": "2026-12-10",
+   "via": "検索結果に載った本文で確認（区の案内の一例）"
   }
  },
  "rules": [
@@ -1179,13 +1354,107 @@
    "status": "公式",
    "sources": [
     "NENCHO-R8-CHANGES",
-    "KC-SILVER"
+    "KC-SILVER",
+    "KC-KANAI",
+    "KC-KANAI-NYURYOKU"
    ],
    "params": {
-    "minimum": 690000
+    "minimum": 690000,
+    "withSalaryNone": true
    },
-   "text": "シルバー人材センターの配分金などで、この特例に当たる人は、必要経費を最低69万円（収入がそれより少なければ収入の額）にできる（令和8年分）。",
-   "unsure": "給与の収入もある人は最低保障の額が変わります。当てはまるかと額は、国税庁の案内で確かめてください。"
+   "text": "家内労働者等（シルバー人材センターの会員などを含む）の事業所得・雑所得は、必要経費が最低額に満たないとき最低額（令和8年分は69万円。令和7年分は65万円）まで必要経費にできる。給与の収入金額が最低額以上あるときは使えない。最低額未満のときは、最低額から給与所得控除額を引いた額と実際の必要経費の高い方。最低額は事業所得・雑所得の収入金額が限度。雑所得で受けるときは、支払者の欄の末尾に「（措法27）」と入力する。",
+   "unsure": "案内の本文は令和7年分（65万円）。令和8年分は最低額を69万円に読み替えて計算しているので、令和8年分の案内で確かめる"
+  },
+  {
+   "id": "K-001",
+   "title": "給与所得者が確定申告をしなければならない場合（副業など）",
+   "status": "verified",
+   "sources": [
+    "NTA-1900",
+    "KC-KYUYO-HITSUYO"
+   ],
+   "params": {
+    "salaryMax": 20000000,
+    "otherIncomeMax": 200000,
+    "selfMax": 1500000
+   },
+   "text": "給与の年間収入金額が2,000万円を超える人。給与を1か所から受け、全部が源泉徴収の対象で、給与所得・退職所得以外の所得の合計が20万円を超える人。給与を2か所以上から受け、全部が源泉徴収の対象で、年末調整されなかった給与の収入金額と給与所得・退職所得以外の所得の合計が20万円を超える人（所得控除の合計を引いた額が150万円以下で、ほかの所得が20万円以下なら不要）。確定申告をすれば税金が戻る人は、出すことができる。"
+  },
+  {
+   "id": "K-002",
+   "title": "ふるさと納税: ワンストップ特例と寄附金控除",
+   "status": "公式",
+   "sources": [
+    "NTA-1155",
+    "SOUMU-FURU-NAGARE",
+    "KC-FURU-NYURYOKU",
+    "FURU-1007"
+   ],
+   "params": {
+    "maxCities": 5,
+    "floor": 2000,
+    "limitRate": 0.4,
+    "deadlineMonthDay": "01-10"
+   },
+   "text": "確定申告が不要な給与所得者等で、寄附先が5団体以内なら、ワンストップ特例の申請書を寄附先ごとに出せる（提出期限は寄附の翌年1月10日必着）。確定申告をする人は、ワンストップ分も含めて「寄附金控除」に入れる（ワンストップの申請は無効になる）。所得税の寄附金控除は、寄附の合計（総所得金額等の40%まで）から2,000円を引いた額。",
+   "unsure": "期限の1月10日は自治体の案内で確かめる。住民税の控除額はこのノートでは計算しない"
+  },
+  {
+   "id": "K-003",
+   "title": "住宅ローン控除（1年目）の確定申告と必要書類",
+   "status": "公式",
+   "sources": [
+    "NTA-1211-1",
+    "NTA-KURASHI-HOME",
+    "KC-JUTAKU",
+    "NTA-1210"
+   ],
+   "params": {},
+   "text": "控除を受ける最初の年分は確定申告で受ける。主な添付書類: 住宅借入金等特別控除額の計算明細書、住宅取得資金に係る借入金の年末残高等証明書（調書方式の金融機関で適用申請書を出した場合は不要）、家屋の登記事項証明書（計算明細書に不動産番号を書けば省略できる）、工事請負契約書または売買契約書の写し。控除額は年末残高等をもとに決まり、住宅の種類・入居年で違うため、このノートでは計算しない。",
+   "unsure": "控除の要件・限度額は住宅の種類と入居年で違う。作成コーナーの入力と国税庁の案内で確かめる"
+  },
+  {
+   "id": "K-004",
+   "title": "業務に係る雑所得の書類の保存",
+   "status": "verified",
+   "sources": [
+    "NTA-2080-COPY",
+    "KC-SHIRO-KICHO"
+   ],
+   "params": {
+    "recordMin": 3000000,
+    "years": 5
+   },
+   "text": "業務に係る雑所得がある人で、前々年分の業務に係る雑所得の収入金額が300万円を超える人は、現金預金取引等関係書類を5年間保存する。前々年分の収入が1,000万円を超える人が確定申告書を出すときは、収支内訳書などの添付が要る。"
+  },
+  {
+   "id": "K-005",
+   "title": "副業分の住民税の徴収方法",
+   "status": "公式",
+   "sources": [
+    "KC-JUMIN-CHOSHU",
+    "ETAX-FAQ-JUMIN",
+    "CITY-FUTSU-BUNKYO",
+    "NTA-TEBIKI-JUMIN"
+   ],
+   "params": {},
+   "text": "給与・公的年金等以外の所得にかかる住民税は、作成コーナーの「財産債務調書、住民税等に関する事項」画面で「特別徴収（給与から天引き）」か「自分で納付」を選べる（例外があり、選んだとおりにならないことがある。市区町村に確かめる）。",
+   "unsure": "例外の扱いは市区町村ごとに違う"
+  },
+  {
+   "id": "K-006",
+   "title": "事業所得と業務に係る雑所得の区分",
+   "status": "要確認",
+   "sources": [
+    "NTA-ZATSU-KUBUN",
+    "KC-JIGYO",
+    "KC-ZATSU-KEISAN"
+   ],
+   "params": {
+    "ref": 3000000
+   },
+   "text": "副業の収入が事業所得か業務に係る雑所得かは、営利性・継続性・帳簿書類の保存などの実態で決まる。このノートは区分を判定しない。",
+   "unsure": "通達の本文を直接確認できていない（検索の要約）。国税庁の案内で確かめる"
   }
  ],
  "dates": [
@@ -1396,6 +1665,41 @@
    ],
    "source": "NTA-2090",
    "note": "1月16日以後に開業した人は、開業から2か月以内"
+  },
+  {
+   "id": "onestop-deadline",
+   "title": "ふるさと納税のワンストップ特例の申請書が、寄附先の自治体に届く期限",
+   "date": "2027-01-10",
+   "kind": "目安",
+   "for": [
+    "all"
+   ],
+   "source": "FURU-1007",
+   "note": "寄附の翌年1月10日必着（自治体の案内の一例）。期限後でも確定申告をすれば控除を受けられます。"
+  },
+  {
+   "id": "furusato-cert",
+   "title": "ふるさと納税の寄附金受領証明書が届く（確定申告に使う）",
+   "date": null,
+   "kind": "要確認",
+   "for": [
+    "all"
+   ],
+   "source": "SOUMU-FURU-NAGARE",
+   "docKind": "寄附金受領証明書",
+   "note": "届く時期・方法は自治体によって違います。"
+  },
+  {
+   "id": "housing-loan-cert",
+   "title": "住宅ローンの年末残高等証明書が金融機関から届く（1年目は確定申告に使う）",
+   "date": null,
+   "kind": "要確認",
+   "for": [
+    "housing"
+   ],
+   "source": "NTA-1211-1",
+   "docKind": "住宅借入金の年末残高等証明書",
+   "note": "届く時期は金融機関によって違います。調書方式の金融機関で適用申請書を出した人は要りません。"
   }
  ],
  "flow": [
@@ -1656,5 +1960,11 @@
     "NENCHO-R8-CHANGES"
    ]
   }
- ]
+ ],
+ "texts": {
+  "kcOpen": "令和9年1月",
+  "nextYearLabel": "令和9年",
+  "kcBasis": "令和7年分",
+  "filingKeep": "5年"
+ }
 }

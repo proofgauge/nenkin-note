@@ -9,7 +9,7 @@
   function roleHelps() { const t = SN.tool; const o = {}; for (const k of t.roles) o[k] = (t.roleHelp && t.roleHelp[k]) || BASE_HELP[k]; return o; }
   function roleName(k) { const t = SN.tool; return (t.roleLabel && t.roleLabel[k]) || BASE_LABEL[k] || ''; }
   const BASE_TABS = [
-    ['home', 'はじめに'], ['ippon', '一本道'], ['nencho', '年末調整'], ['medical', '医療費'], ['pension', '年金'], ['work', '仕事の収入'], ['business', '売上・経費'], ['flow', '年末調整で済む？'],
+    ['home', 'はじめに'], ['ippon', '一本道'], ['nencho', '年末調整'], ['medical', '医療費'], ['pension', '年金'], ['work', '仕事の収入'], ['kojo', '控除'], ['business', '売上・経費'], ['flow', '年末調整で済む？'],
     ['docs', '書類の置き場所'], ['schedule', '届く時期'], ['kc', '作成コーナーの入力'], ['forms', '国の様式'], ['guides', '手順書'], ['tebiki', '手引き'], ['result', '出したあと'], ['settings', '設定']
   ];
   function tabs() { const t = SN.tool; return BASE_TABS.filter((x) => t.tabs.includes(x[0])).map((x) => [x[0], (t.tabLabel && t.tabLabel[x[0]]) || x[1]]); }
@@ -23,7 +23,7 @@
   function visibleTabs(v, f) {
     const t = SN.tool; const all = tabs().map((x) => x[0]);
     // 医療費ノート・年末調整ノートは画面が少ないので、いつも全部出す
-    if (t.id !== 'shinkoku') return all;
+    if (t.id !== 'shinkoku' || all.length <= 3) return all;
     const s = v.settings || {}; if (s.showAll || !s.role) return all;
     const set = new Set(BY_ROLE[s.role] || BY_ROLE.pension);
     if (f && f.profile.pension) set.add('pension');
@@ -44,10 +44,9 @@
       st.push({ id: 'flow', label: '確定申告も要るか確かめる', hint: '当てはまる物に印を付けるだけ', tab: 'flow', done: !!f.flowAnswers });
       return st;
     }
-    if (tool === 'nenkin' && SN.nenkin) {
-      const TAB = { hantei: ['ippon', 'ip-hantei'], shorui: ['docs'], kazu: ['pension'], houhou: ['ippon', 'ip-houhou'], kc: ['kc'], teishutsu: ['result'], nofu: ['ippon', 'ip-nofu'], hokan: ['ippon', 'ip-hokan'] };
-      const HINT = { hantei: '年金の額と、働いた収入から、申告が要るかが分かります', shorui: 'その人に要る書類だけが並びます', kazu: '源泉徴収票の数字を、同じ名前の欄に写します', houhou: 'スマホで送る・印刷して郵送・税務署へ持参', kc: '画面ごとに、入れる欄とあなたの数字', teishutsu: '出した日を書くと次へ進みます', nofu: '納める方法と期限・戻る時期', hokan: '控えと書類を年ごとにしまう' };
-      return SN.nenkin.ippon(v, year, filerId).map((s) => ({ id: s.id, label: s.n + '. ' + s.t, hint: s.skipped ? '所得税の申告はしない、にしています' : HINT[s.id], tab: TAB[s.id][0], anchor: TAB[s.id][1], done: s.done }));
+    const kit = SN.kits && SN.kits[tool];
+    if (kit) {
+      return kit.ippon(v, year, filerId).map((s) => ({ id: s.id, label: s.n + '. ' + s.t, hint: s.skipped ? '所得税の申告はしない、にしています' : kit.HINT[s.id], tab: kit.TAB[s.id][0], anchor: kit.TAB[s.id][1], done: s.done }));
     }
     if (tool === 'iryouhi') {
       st.push({ id: 'medical', label: '医療費を入れる', hint: '領収書の写真・メモの貼り付け・1件ずつ、どれでも', tab: 'medical', done: hasMed(f) || !!f.noMedical });

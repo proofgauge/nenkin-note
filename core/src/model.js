@@ -17,7 +17,7 @@
   function blankFiling() {
     return { profile: { pension: false, salary: false, business: false, medical: true, housing: false, hasMyna: null, device: null, submit: null }, sogo: null, sogoManual: false, nencho: null, salaryIncome: null, otherIncome: null, medical: [], transport: [], selfmed: [], selfmedEffort: { kinds: [], issuer: '' }, pension: [], socialIns: [], documents: [], business: null, result: { method: null, filedOn: null, refund: null, memo: '' }, memo: '', locked: false, guidePrinted: false,
       // 年金ノート: 仕事の収入（給与・雑所得）、退職した年、一本道の「済み」、書類の「そろった」
-      salaries: [], zatsuWork: [], noWork: false, retired: null, pensionAllWithheld: null, ippon: {}, docChecks: {} };
+      salaries: [], zatsuWork: [], noWork: false, retired: null, pensionAllWithheld: null, ippon: {}, docChecks: {}, furusato: [], housing: null, juminHow: null };
   }
   // 番号の伏せ方（ノートの設定）。記録を作るときに使う
   let MASK = null;
@@ -161,7 +161,7 @@
   // 読み込んだ JSON を確かめる（形と、番号が混ざっていないか）
   function validate(v) {
     const errs = [];
-    if (!v || v.app !== 'shinkoku-note') errs.push('申告ノート・医療費ノート・年末調整ノートのファイルではありません');
+    if (!v || v.app !== 'shinkoku-note') errs.push('申告ノートの仲間（年金・副業・個人事業・医療費・年末調整の各ノート）のファイルではありません');
     else {
       if (typeof v.schemaVersion !== 'number' || v.schemaVersion > SCHEMA) errs.push('新しい版で作られたファイルです（schemaVersion ' + v.schemaVersion + '）');
       if (!Array.isArray(v.people)) errs.push('people がありません');
@@ -202,11 +202,11 @@
   }
   // ほかの道具で扱う記録が、このファイルにどれだけあるか（v0.3 のファイルを開いたときの案内に使う）
   function contents(v) {
-    const o = { medical: 0, nencho: false, pension: false, business: false, years: [] };
+    const o = { medical: 0, nencho: false, pension: false, business: false, salary: false, side: false, furusato: false, housing: false, years: [] };
     for (const y of Object.keys(v.filings || {})) for (const k of Object.keys(v.filings[y])) {
       const f = v.filings[y][k]; const n = (f.medical || []).length + (f.transport || []).length + (f.selfmed || []).length;
       o.medical += n; if (f.nencho && (f.nencho.done || Object.values(f.nencho.answers || {}).some(Boolean))) o.nencho = true;
-      if ((f.pension || []).some((x) => x.paid != null)) o.pension = true; if (f.business && ((f.business.income || []).length || (f.business.expenses || []).length)) o.business = true;
+      if ((f.pension || []).some((x) => x.paid != null)) o.pension = true; if (f.business && ((f.business.income || []).length || (f.business.expenses || []).length)) o.business = true; if ((f.salaries || []).some((x) => x.paid != null)) o.salary = true; if ((f.zatsuWork || []).some((x) => x.income != null)) o.side = true; if ((f.furusato || []).length) o.furusato = true; if (f.housing === 'first' || f.housing === 'second') o.housing = true;
     }
     return o;
   }

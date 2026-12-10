@@ -9,6 +9,8 @@ import fs from 'node:fs'; import path from 'node:path';
 import { setup, launch, connect, stopChrome, reporter, sleep, SN, TOOL, root } from './e2e-lib.mjs';
 // 年金ノートは画面の作りが違うので、専用のスクリプトで確かめる
 if (TOOL.id === 'nenkin') { await import('./e2e-nenkin.mjs'); process.exit(process.exitCode || 0); }
+if (TOOL.id === 'fukugyo' || TOOL.id === 'kojin') { await import('./e2e-kits.mjs'); process.exit(process.exitCode || 0); }
+if (TOOL.id === 'shinkoku') { await import('./e2e-chooser.mjs'); process.exit(process.exitCode || 0); }
 const env = await setup('e2e'); const { ok, done } = reporter();
 const T = TOOL.id; const IS_S = T === 'shinkoku', IS_I = T === 'iryouhi', IS_N = T === 'nenmatsu';
 const outDir = path.join(root, 'tests', 'e2e-out'); fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(outDir, { recursive: true });
@@ -311,7 +313,7 @@ try {
     ok('明細書には出典（国税庁ホームページを加工して作成）と入れた数字', /出典：国税庁ホームページ/.test(smHTML) && /15,800/.test(smHTML) && /検証 花子/.test(smHTML));
     await tab('forms');
     ok('国の様式: 同梱2つ（医療費集計フォーム・明細書）と国税庁のページへ1つ。収支内訳書は無い', (await ev('[...document.querySelectorAll("main .card h3")].filter(h=>/数字を入れて出せます/.test(h.textContent)).length')) === 2 && (await ev('[...document.querySelectorAll("main .card h3")].filter(h=>/国税庁のページから/.test(h.textContent)).length')) === 1 && !/収支内訳書/.test(await text()));
-    ok('申告ノートへ渡すファイルの案内（ファイルに保存）', /申告ノートで使うとき/.test(await text('#handoff')));
+    ok('申告ノートへ渡すファイルの案内（ファイルに保存）', /確定申告のノートで使うとき/.test(await text('#handoff')));
     await shot('09-国の様式', true);
     await click('#handoff [data-act=savejson]'); const hf = await b.waitFile((f) => f.endsWith('.json') && f !== jf);
     let handed = null; try { handed = hf ? JSON.parse(fs.readFileSync(hf, 'utf8')) : null; } catch (e) { /* */ }
@@ -344,7 +346,7 @@ try {
     await ev('window.__printed=0'); await click('main [data-act=print]'); await sleep(200);
     ok('手順書を印刷すると「済み」になる', (await ev('window.__printed')) === 1 && (await V('f.medGuidePrinted')) === true);
     await ev('SN.app.setTab("pension"); true'); await sleep(200);
-    ok('ほかの道具の画面（年金）へ行こうとすると「申告ノートにあります」と案内する', await ev('document.querySelector("#dlg").open') && /申告ノート/.test(await text('#dlg')));
+    ok('ほかの道具の画面（年金）へ行こうとすると「年金ノートにあります」と案内する', await ev('document.querySelector("#dlg").open') && /年金ノート/.test(await text('#dlg')));
     await b.dlg('ok');
     const v3 = fixture('v03-note.json');
     if (v3) {

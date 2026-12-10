@@ -5,6 +5,8 @@
   function build() {
     if (SN.tool && SN.tool.id === 'nenmatsu') return worker();
     if (SN.tool && SN.tool.id === 'nenkin') return retired();
+    if (SN.tool && SN.tool.id === 'fukugyo') return sidejob();
+    if (SN.tool && SN.tool.id === 'kojin') return shop();
     const M = SN.model; const v = M.newVault();
     const ume = M.addPerson(v, { label: '母', name: '試験 梅子', relation: 'self', birthYear: 1950 });
     const ich = M.addPerson(v, { label: '父', name: '試験 一郎', relation: 'spouse', birthYear: 1948 });
@@ -82,6 +84,54 @@
     g.pension = [M.pensionRecord({ issuer: '日本年金機構', paid: 780000, withheld: 0, socIns: 0 })];
     g.salaries = [{ id: 'w-demo2', payer: 'みどりスーパー（架空）', paid: 1050000, afterDed: null, withheld: 3000, socialIns: 0, nencho: 'done' }];
     v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: chichi.id, role: 'helper', split04: true });
+    return v;
+  }
+
+  // 副業ノートの練習: 副業でライティングをする会社員、少額の副業の会社員、パートと内職の人（すべて架空）
+  function sidejob() {
+    const M = SN.model; const U = SN.util; const v = M.newVault();
+    const a = M.addPerson(v, { label: 'わたし', name: '試験 花子', relation: 'self', birthYear: 1990 });
+    const b = M.addPerson(v, { label: '友だち（少額）', name: '試験 太郎', relation: 'self', birthYear: 1985 });
+    const c = M.addPerson(v, { label: '友だち（パートと内職）', name: '試験 桃子', relation: 'self', birthYear: 1980 });
+    const mk = (p, fn) => { const f = M.filing(v, 2026, p.id, true); f.profile.salary = true; f.profile.medical = true; fn(f); return f; };
+    mk(a, (f) => {
+      f.salaries = [{ id: 'w-demoA', payer: '試験商事（架空）', paid: 4200000, afterDed: null, withheld: 98000, socialIns: 620000, nencho: 'done' }];
+      f.zatsuWork = [{ id: 'z-demoA', payer: 'みどり出版（架空）', kind: 'gyomu', income: 480000, expense: 60000, withheld: 48000, useMin: false }];
+      f.furusato = [{ id: 'u-demoA1', city: 'あおぞら町（架空）', amount: 30000, onestop: false }, { id: 'u-demoA2', city: 'ひかり村（架空）', amount: 20000, onestop: false }, { id: 'u-demoA3', city: 'みどり市（架空）', amount: 40000, onestop: false }];
+      f.housing = 'second'; f.juminHow = 'self';
+      f.documents = [M.docRecord({ kind: '給与所得の源泉徴収票', owner: a.id, issuer: '試験商事（架空）', form: 'paper', location: '' })];
+      f.memo = '副業は雑所得（業務）として入れる。住民税は「自分で納付」を選ぶ';
+    });
+    mk(b, (f) => {
+      f.salaries = [{ id: 'w-demoB', payer: 'あおば電機（架空）', paid: 5000000, afterDed: null, withheld: 140000, socialIns: 730000, nencho: 'done' }];
+      f.zatsuWork = [{ id: 'z-demoB', payer: 'フリマ・ハンドメイド販売（架空）', kind: 'gyomu', income: 150000, expense: 40000, withheld: 0, useMin: false }];
+      f.furusato = [{ id: 'u-demoB1', city: 'ひかり村（架空）', amount: 30000, onestop: true }, { id: 'u-demoB2', city: 'あおぞら町（架空）', amount: 20000, onestop: true }];
+    });
+    mk(c, (f) => {
+      f.salaries = [{ id: 'w-demoC', payer: 'みどりスーパー（架空）', paid: 400000, afterDed: null, withheld: 0, socialIns: 0, nencho: 'none' }];
+      f.zatsuWork = [{ id: 'z-demoC', payer: 'さくら内職センター（架空）', kind: 'kanai', income: 500000, expense: 10000, withheld: 0, useMin: true }];
+      f.housing = 'first';
+      M.addMedical(v, 2026, c.id, { patient: c.id, payee: 'みどり整形外科（架空）', cats: ['treat'], paid: 126000, reimbursed: 0, date: '2026-05-12' });
+    });
+    v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: a.id, role: 'employee', split04: true });
+    return v;
+  }
+  // 個人事業ノートの練習: ふつうの事業、売上が少ない事業、ふるさと納税と住宅ローン1年目がある事業（すべて架空）
+  function shop() {
+    const M = SN.model; const U = SN.util; const v = M.newVault();
+    const a = M.addPerson(v, { label: 'わたし', name: '試験 一朗', relation: 'self', birthYear: 1980 });
+    const b = M.addPerson(v, { label: '友だち（少額）', name: '試験 里子', relation: 'self', birthYear: 1992 });
+    const c = M.addPerson(v, { label: '友だち（控除あり）', name: '試験 大地', relation: 'self', birthYear: 1975 });
+    const biz = (inc, exp, note) => ({ year: 2026, income: inc.map(([account, amount], i) => ({ id: 'bi-' + i, account, amount })), expenses: exp.map(([account, amount], i) => ({ id: 'be-' + i, account, amount })), allocation_note: note || '', map: {} });
+    const mk = (p, fn) => { const f = M.filing(v, 2026, p.id, true); f.profile.business = true; f.profile.salary = false; f.profile.medical = true; fn(f); return f; };
+    mk(a, (f) => { f.business = biz([['売上', 3200000], ['雑収入', 8000]], [['通信費', 96000], ['地代家賃', 360000], ['外注費', 520000], ['消耗品費', 140000], ['旅費交通費', 72000], ['ソフトウェア利用料', 62000]], '家賃は仕事部屋の分として30%（架空の例）');
+      f.socialIns = [M.socInsRecord({ kind: 'kokuho', how: 'direct', amount: 210000, note: '国民健康保険（口座振替）' })];
+      f.documents = [M.docRecord({ kind: '売上・経費の記録（帳簿・明細ノートなど）', owner: a.id, issuer: '', form: 'paper', location: '' })]; });
+    mk(b, (f) => { f.business = biz([['売上', 800000]], [['通信費', 36000], ['消耗品費', 48000], ['旅費交通費', 20000]], ''); });
+    mk(c, (f) => { f.business = biz([['売上', 4800000]], [['仕入高', 1500000], ['地代家賃', 600000], ['水道光熱費', 120000], ['通信費', 84000], ['消耗品費', 90000]], '');
+      f.furusato = [{ id: 'u-demoC1', city: 'あおぞら町（架空）', amount: 50000, onestop: false }, { id: 'u-demoC2', city: 'ひかり村（架空）', amount: 30000, onestop: false }]; f.housing = 'first';
+      M.addMedical(v, 2026, c.id, { patient: c.id, payee: 'みどり市民病院（架空）', cats: ['treat'], paid: 180000, reimbursed: 0, date: '2026-09-02' }); });
+    v.settings = Object.assign(M.defaultSettings(), { year: 2026, filer: a.id, role: 'business', split04: true });
     return v;
   }
   SN.demo = { build };

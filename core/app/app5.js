@@ -65,7 +65,7 @@
     h += '<p class="muted">締め切りは勤務先が決めます。勤務先の案内を確かめてください。</p>';
     h += '<div class="row noprint"><button class="btn" data-act="print" data-lockok>この一覧を印刷する</button>' + (n.done ? '<span class="badge b-ok">勤務先に出しました</span><button class="btn sec" data-act="tbnenchodone">「出した」を取り消す</button>' : '<button class="btn" data-act="tbnenchodone">勤務先に出した</button>') + '</div></div>';
     h += '<div class="card noprint"><h3>年末調整で済まない人</h3><p>医療費控除・ふるさと納税（6団体以上など）・住宅ローン控除の1年目は、年末調整ではできず確定申告です。</p>' + (SN.tool.id === 'nenmatsu' ? '<p>確定申告の準備は' + E(SN.tools.nm('shinkoku')) + '、医療費の集計は' + E(SN.tools.nm('iryouhi')) + '（どちらも別の道具）でできます。</p>' : '') + '<div class="row"><button class="btn sec" data-act="tbhowsec" data-sec="nc-not">くわしく見る</button>' + (SN.steps.visibleTabs(V, f).includes('flow') ? '<button class="btn sec" data-tab="flow">「' + E(Object.fromEntries(SN.steps.TABS).flow) + '」で確かめる</button>' : '') + '</div></div>';
-    h += '<div class="card noprint"><h3>令和8年分で変わった点</h3><p>基礎控除が上がり（合計所得489万円以下は104万円）、扶養に入れられる家族の所得の条件が62万円以下（給与だけなら年収136万円以下）になりました。</p><button class="btn sec" data-act="tbhowsec" data-sec="nc-changes">くわしく見る</button></div>';
+    h += '<div class="card noprint"><h3>' + E(SN.rules.fill(S().Y, '{{年分}}')) + 'で変わった点</h3><p>基礎控除が上がり（合計所得489万円以下は104万円）、扶養に入れられる家族の所得の条件が62万円以下（給与だけなら年収136万円以下）になりました。</p><button class="btn sec" data-act="tbhowsec" data-sec="nc-changes">くわしく見る</button></div>';
     return h + '</div>';
   }
   // ---- 作成コーナーの入力（kc）: 手引きの作成コーナーの章を、立場に合わせて出す
