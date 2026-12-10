@@ -1,0 +1,250 @@
+{
+ "app": "shinkoku-note",
+ "schemaVersion": 1,
+ "id": "v-demo",
+ "madeBy": "nenkin",
+ "people": [
+  {
+   "id": "p2",
+   "label": "父",
+   "name": "試験 健一",
+   "relation": "parent",
+   "birthYear": 1961
+  },
+  {
+   "id": "p3",
+   "label": "母",
+   "name": "試験 和子",
+   "relation": "parent",
+   "birthYear": 1963
+  }
+ ],
+ "filings": {
+  "2026": {
+   "p2": {
+    "profile": {
+     "pension": true,
+     "salary": true,
+     "business": false,
+     "medical": true,
+     "housing": false,
+     "hasMyna": null,
+     "device": null,
+     "submit": null
+    },
+    "sogo": null,
+    "sogoManual": false,
+    "nencho": null,
+    "salaryIncome": null,
+    "otherIncome": null,
+    "medical": [
+     {
+      "id": "m4",
+      "patient": "p2",
+      "payee": "みどり市民病院（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 64000,
+      "reimbursed": 0,
+      "date": "2026-08-05",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m5",
+      "patient": "p2",
+      "payee": "ひかり薬局（架空）",
+      "cats": {
+       "drug": true
+      },
+      "paid": 9800,
+      "reimbursed": 0,
+      "date": "2026-08-05",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m6",
+      "patient": "p2",
+      "payee": "あおば歯科医院（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 38500,
+      "reimbursed": 0,
+      "date": "2026-10-14",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     }
+    ],
+    "transport": [],
+    "selfmed": [],
+    "selfmedEffort": {
+     "kinds": [],
+     "issuer": ""
+    },
+    "pension": [
+     {
+      "id": "n7",
+      "issuer": "日本年金機構",
+      "paid": 1200000,
+      "withheld": 8000,
+      "socIns": 60000,
+      "docId": null,
+      "note": ""
+     }
+    ],
+    "socialIns": [
+     {
+      "id": "s8",
+      "kind": "kokuho",
+      "how": "direct",
+      "amount": 98000,
+      "note": "退職後の国民健康保険（口座振替）"
+     }
+    ],
+    "documents": [
+     {
+      "id": "d9",
+      "kind": "公的年金等の源泉徴収票",
+      "owner": "p2",
+      "issuer": "日本年金機構",
+      "form": "paper",
+      "location": "",
+      "received": null,
+      "note": ""
+     },
+     {
+      "id": "d10",
+      "kind": "給与所得の源泉徴収票",
+      "owner": "p2",
+      "issuer": "試験工業（架空）",
+      "form": "paper",
+      "location": "",
+      "received": null,
+      "note": ""
+     }
+    ],
+    "business": null,
+    "result": {
+     "method": null,
+     "filedOn": null,
+     "refund": null,
+     "memo": ""
+    },
+    "memo": "さくら（娘）が2月に父と一緒に作成コーナーで入力する",
+    "locked": false,
+    "guidePrinted": false,
+    "salaries": [
+     {
+      "id": "w11",
+      "payer": "試験工業（架空）",
+      "paid": 2800000,
+      "afterDed": null,
+      "withheld": 52000,
+      "socialIns": 410000,
+      "nencho": "none"
+     }
+    ],
+    "zatsuWork": [],
+    "noWork": false,
+    "retired": {
+     "thisYear": true,
+     "shinkoku": "yes"
+    },
+    "pensionAllWithheld": true,
+    "ippon": {},
+    "docChecks": {}
+   },
+   "p3": {
+    "profile": {
+     "pension": true,
+     "salary": true,
+     "business": false,
+     "medical": true,
+     "housing": false,
+     "hasMyna": null,
+     "device": null,
+     "submit": null
+    },
+    "sogo": null,
+    "sogoManual": false,
+    "nencho": null,
+    "salaryIncome": null,
+    "otherIncome": null,
+    "medical": [],
+    "transport": [],
+    "selfmed": [],
+    "selfmedEffort": {
+     "kinds": [],
+     "issuer": ""
+    },
+    "pension": [
+     {
+      "id": "n12",
+      "issuer": "日本年金機構",
+      "paid": 780000,
+      "withheld": 0,
+      "socIns": 0,
+      "docId": null,
+      "note": ""
+     }
+    ],
+    "socialIns": [],
+    "documents": [],
+    "business": null,
+    "result": {
+     "method": null,
+     "filedOn": null,
+     "refund": null,
+     "memo": ""
+    },
+    "memo": "",
+    "locked": false,
+    "guidePrinted": false,
+    "salaries": [
+     {
+      "id": "w13",
+      "payer": "みどりスーパー（架空）",
+      "paid": 1050000,
+      "afterDed": null,
+      "withheld": 3000,
+      "socialIns": 0,
+      "nencho": "done"
+     }
+    ],
+    "zatsuWork": [],
+    "noWork": false,
+    "retired": null,
+    "pensionAllWithheld": true,
+    "ippon": {},
+    "docChecks": {}
+   }
+  }
+ },
+ "payees": [
+  "あおば歯科医院（架空）",
+  "ひかり薬局（架空）",
+  "みどり市民病院（架空）"
+ ],
+ "trash": [],
+ "settings": {
+  "year": 2026,
+  "filer": "p2",
+  "role": "helper",
+  "mask": {
+   "mynumber": "all",
+   "secret": "all",
+   "card": "keep4"
+  },
+  "bigText": false,
+  "showAll": false,
+  "warnedShared": false,
+  "guideDetail": "short",
+  "split04": true
+ }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja" data-tool="{{TOOL}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 外部への通信をブラウザに禁止させる（connect-src 'none'）。規則・国税庁の様式・画面はすべてこのファイルの中にある。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{{NAME}} — {{WHAT}}（データはこのパソコンの外に出ません）</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="top noprint" id="top">
+  <div class="bar1">
+    <div class="brand"><span class="logo" aria-hidden="true">{{LOGO}}</span><span class="bname">{{NAME}}</span><span class="yearbadge" title="この版が対応している年分。年が変わると決まりが変わることがあります">{{YEARLABEL}}</span></div>
+    <div class="ur" role="group" aria-label="戻る・進む">
+      <button class="btn ur-b" id="b-undo" data-act="undo" disabled aria-keyshortcuts="Control+Z" title="ひとつ前に戻る（Ctrl+Z）"><span class="ico" aria-hidden="true">↶</span>戻る</button>
+      <button class="btn ur-b" id="b-redo" data-act="redo" disabled aria-keyshortcuts="Control+Y" title="戻したのをやり直す（Ctrl+Y）"><span class="ico" aria-hidden="true">↷</span>進む</button>
+    </div>
+    <div class="savest" id="savestate" aria-live="polite"></div>
+    <div class="tools">
+      <button class="btn sec small" id="b-big" data-act="bigtext" aria-pressed="false">文字を大きく</button>
+      <button class="btn sec small" data-act="maskmenu" title="入力欄や一覧で選んだ文字を ＊ で伏せます">選んだ文字を伏せる</button>
+      <button class="btn sec small" data-act="savejson">ファイルに保存</button>
+      <button class="btn sec small" data-act="open">ファイルを開く</button>
+    </div>
+  </div>
+</header>
+<div class="nav2 noprint"><div class="who" id="who"></div><nav class="tabs" id="tabs" aria-label="画面"></nav></div>
+<div id="lockbar" class="noprint"></div>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="ctx" class="ctx" role="menu" hidden></div>
+<dialog id="dlg" aria-labelledby="dlg-t"><form method="dialog" id="dlg-f"><h2 id="dlg-t"></h2><div id="dlg-b"></div><div class="row" id="dlg-btns"></div></form></dialog>
+<input type="file" id="f-json" accept=".json,application/json" hidden>
+<input type="file" id="f-any" accept=".csv,.txt,.tsv,.xlsx,.json,text/csv,text/plain" hidden>
+<input type="file" id="f-prev" accept=".xlsx" hidden>
+<input type="file" id="f-biz" accept=".json,application/json" hidden>
+<footer class="foot noprint">{{NAME}} v{{VERSION}} · MIT License · proofgauge<span id="ruleinfo"></span></footer>
+<script>/*SCRIPTS*/</script>
+</body>
+</html>

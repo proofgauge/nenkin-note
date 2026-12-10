@@ -1,0 +1,492 @@
+{
+ "app": "shinkoku-note",
+ "schemaVersion": 1,
+ "id": "v-v03",
+ "people": [
+  {
+   "id": "p2",
+   "label": "母",
+   "name": "試験 梅子",
+   "relation": "self",
+   "birthYear": 1950
+  },
+  {
+   "id": "p3",
+   "label": "父",
+   "name": "試験 一郎",
+   "relation": "spouse",
+   "birthYear": 1948
+  },
+  {
+   "id": "p4",
+   "label": "さくら",
+   "name": "試験 さくら",
+   "relation": "child",
+   "birthYear": 1978
+  }
+ ],
+ "filings": {
+  "2025": {
+   "p2": {
+    "profile": {
+     "pension": true,
+     "salary": false,
+     "business": false,
+     "medical": true,
+     "housing": false,
+     "hasMyna": true,
+     "device": "pc",
+     "submit": "etax"
+    },
+    "sogo": null,
+    "sogoManual": false,
+    "salaryIncome": null,
+    "otherIncome": null,
+    "medical": [
+     {
+      "id": "m5",
+      "patient": "p2",
+      "payee": "みどり整形外科（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 48200,
+      "reimbursed": 0,
+      "date": "2025-03-10",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m6",
+      "patient": "p2",
+      "payee": "ひかり薬局（架空）",
+      "cats": {
+       "drug": true
+      },
+      "paid": 21600,
+      "reimbursed": 0,
+      "date": "2025-03-10",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m7",
+      "patient": "p3",
+      "payee": "みどり市民病院（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 96500,
+      "reimbursed": 30000,
+      "date": "2025-07-02",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     }
+    ],
+    "transport": [],
+    "selfmed": [],
+    "selfmedEffort": {
+     "kinds": [],
+     "issuer": ""
+    },
+    "pension": [
+     {
+      "id": "n8",
+      "issuer": "日本年金機構",
+      "paid": 1980000,
+      "withheld": 12300,
+      "socIns": 186000,
+      "docId": null,
+      "note": ""
+     }
+    ],
+    "socialIns": [],
+    "documents": [
+     {
+      "id": "d9",
+      "kind": "公的年金等の源泉徴収票",
+      "owner": "p2",
+      "issuer": "日本年金機構",
+      "form": "paper",
+      "location": "居間の棚・青いファイル",
+      "received": "2026-01-20",
+      "note": ""
+     },
+     {
+      "id": "d10",
+      "kind": "医療費の領収書",
+      "owner": "p2",
+      "issuer": "病院・薬局",
+      "form": "paper",
+      "location": "台所の引き出し・茶封筒「医療費」",
+      "received": "2026-01-31",
+      "note": ""
+     },
+     {
+      "id": "d11",
+      "kind": "社会保険料の納付済額のお知らせ",
+      "owner": "p2",
+      "issuer": "みどり市（架空）",
+      "form": "paper",
+      "location": "居間の棚・青いファイル",
+      "received": "2026-01-25",
+      "note": ""
+     },
+     {
+      "id": "d12",
+      "kind": "生命保険料控除証明書",
+      "owner": "p2",
+      "issuer": "さくら生命（架空）",
+      "form": "paper",
+      "location": "居間の棚・青いファイル",
+      "received": "2025-10-25",
+      "note": ""
+     }
+    ],
+    "business": null,
+    "result": {
+     "method": "e-Tax（作成コーナー）",
+     "filedOn": "2026-02-20",
+     "refund": 11800,
+     "memo": "3月下旬に振り込まれた"
+    },
+    "memo": "",
+    "locked": false,
+    "guidePrinted": false
+   }
+  },
+  "2026": {
+   "p2": {
+    "profile": {
+     "pension": true,
+     "salary": false,
+     "business": false,
+     "medical": true,
+     "housing": false,
+     "hasMyna": true,
+     "device": "pc",
+     "submit": "etax"
+    },
+    "sogo": 890000,
+    "sogoManual": false,
+    "salaryIncome": null,
+    "otherIncome": 0,
+    "medical": [
+     {
+      "id": "m13",
+      "patient": "p2",
+      "payee": "みどり整形外科（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 3200,
+      "reimbursed": 0,
+      "date": "2026-01-15",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m14",
+      "patient": "p2",
+      "payee": "みどり整形外科（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 3200,
+      "reimbursed": 0,
+      "date": "2026-02-12",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m15",
+      "patient": "p2",
+      "payee": "ひかり薬局（架空）",
+      "cats": {
+       "drug": true
+      },
+      "paid": 1850,
+      "reimbursed": 0,
+      "date": "2026-02-12",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m16",
+      "patient": "p2",
+      "payee": "あおば歯科医院（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 12400,
+      "reimbursed": 0,
+      "date": "2026-04-08",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m17",
+      "patient": "p3",
+      "payee": "みどり市民病院（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 82300,
+      "reimbursed": 0,
+      "date": "2026-06-20",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m18",
+      "patient": "p3",
+      "payee": "ひかり薬局（架空）",
+      "cats": {
+       "drug": true
+      },
+      "paid": 6400,
+      "reimbursed": 0,
+      "date": "2026-06-20",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m19",
+      "patient": "p3",
+      "payee": "デイサービスこもれび（架空）",
+      "cats": {
+       "care": true
+      },
+      "paid": 18600,
+      "reimbursed": 0,
+      "date": "2026-09-30",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m20",
+      "patient": "p2",
+      "payee": "みどり整形外科（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 3200,
+      "reimbursed": 0,
+      "date": "2026-11-11",
+      "docId": null,
+      "note": "",
+      "catGuessed": false
+     },
+     {
+      "id": "m21",
+      "patient": "p3",
+      "payee": "みどり市民病院（架空）",
+      "cats": {
+       "treat": true
+      },
+      "paid": 54000,
+      "reimbursed": 20000,
+      "date": "2026-08-05",
+      "docId": null,
+      "note": "入院。保険から2万円",
+      "catGuessed": false
+     }
+    ],
+    "transport": [
+     {
+      "id": "t22",
+      "patient": "p2",
+      "date": "2026-11-11",
+      "facility": "みどり整形外科（架空）",
+      "carrier": "みどりバス（架空）",
+      "mode": "bus",
+      "fare": 230,
+      "roundTrip": true,
+      "times": 3,
+      "taxiNecessary": false,
+      "note": ""
+     },
+     {
+      "id": "t23",
+      "patient": "p3",
+      "date": "2026-08-05",
+      "facility": "みどり市民病院（架空）",
+      "carrier": "JR",
+      "mode": "train",
+      "fare": 310,
+      "roundTrip": true,
+      "times": 4,
+      "taxiNecessary": false,
+      "note": ""
+     },
+     {
+      "id": "t24",
+      "patient": "p3",
+      "date": "2026-06-20",
+      "facility": "みどり市民病院（架空）",
+      "carrier": "タクシー",
+      "mode": "taxi",
+      "fare": 1800,
+      "roundTrip": false,
+      "times": 1,
+      "taxiNecessary": false,
+      "note": "雨で"
+     }
+    ],
+    "selfmed": [
+     {
+      "id": "q25",
+      "patient": null,
+      "payee": "ひかり薬局（架空）",
+      "drug": "かぜ薬（架空）",
+      "paid": 2980,
+      "reimbursed": 0,
+      "date": "2026-01-20",
+      "note": ""
+     },
+     {
+      "id": "q26",
+      "patient": null,
+      "payee": "ひかり薬局（架空）",
+      "drug": "湿布（架空）",
+      "paid": 1480,
+      "reimbursed": 0,
+      "date": "2026-03-02",
+      "note": ""
+     }
+    ],
+    "selfmedEffort": {
+     "kinds": [
+      "tokutei"
+     ],
+     "issuer": "みどり市（架空）"
+    },
+    "pension": [
+     {
+      "id": "n27",
+      "issuer": "日本年金機構",
+      "paid": 1990000,
+      "withheld": 12500,
+      "socIns": 188000,
+      "docId": null,
+      "note": "",
+      "fromLastYear": true
+     }
+    ],
+    "socialIns": [
+     {
+      "id": "s28",
+      "kind": "koki",
+      "how": "direct",
+      "amount": 42000,
+      "note": "口座振替の分"
+     }
+    ],
+    "documents": [
+     {
+      "id": "d29",
+      "kind": "公的年金等の源泉徴収票",
+      "owner": "p2",
+      "issuer": "日本年金機構",
+      "form": "paper",
+      "location": "居間の棚・青いファイル",
+      "received": null,
+      "note": "",
+      "fromLastYear": true
+     },
+     {
+      "id": "d30",
+      "kind": "医療費の領収書",
+      "owner": "p2",
+      "issuer": "病院・薬局",
+      "form": "paper",
+      "location": "台所の引き出し・茶封筒「医療費」",
+      "received": null,
+      "note": "",
+      "fromLastYear": true
+     },
+     {
+      "id": "d31",
+      "kind": "社会保険料の納付済額のお知らせ",
+      "owner": "p2",
+      "issuer": "みどり市（架空）",
+      "form": "paper",
+      "location": "居間の棚・青いファイル",
+      "received": null,
+      "note": "",
+      "fromLastYear": true
+     },
+     {
+      "id": "d32",
+      "kind": "生命保険料控除証明書",
+      "owner": "p2",
+      "issuer": "さくら生命（架空）",
+      "form": "paper",
+      "location": "居間の棚・青いファイル",
+      "received": "2026-10-23",
+      "note": "",
+      "fromLastYear": true
+     }
+    ],
+    "business": null,
+    "result": {
+     "method": null,
+     "filedOn": null,
+     "refund": null,
+     "memo": ""
+    },
+    "memo": "さくらが2月に一緒に作成コーナーで入力する",
+    "locked": false,
+    "guidePrinted": false,
+    "lastYear": {
+     "result": {
+      "method": "e-Tax（作成コーナー）",
+      "filedOn": "2026-02-20",
+      "refund": 11800,
+      "memo": "3月下旬に振り込まれた"
+     },
+     "memo": "",
+     "medicalTotal": 136300
+    },
+    "nencho": {
+     "answers": {
+      "spouse": true,
+      "life": true
+     },
+     "done": false
+    }
+   }
+  }
+ },
+ "payees": [
+  "みどり市民病院（架空）",
+  "みどり整形外科（架空）",
+  "デイサービスこもれび（架空）",
+  "ひかり薬局（架空）",
+  "あおば歯科医院（架空）"
+ ],
+ "trash": [],
+ "settings": {
+  "year": 2026,
+  "filer": "p2",
+  "role": "pension",
+  "mask": {
+   "mynumber": "all",
+   "secret": "all",
+   "card": "keep4"
+  },
+  "bigText": false,
+  "showAll": false,
+  "warnedShared": false
+ }
+}

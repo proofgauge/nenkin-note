@@ -1,0 +1,4 @@
+node_modules/
+release/
+*.crdownload
+tests/e2e-out/
