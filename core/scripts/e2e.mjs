@@ -6,7 +6,7 @@
 //    文字を大きく・この画面の読み方（簡潔版／詳しい版）・手引き・道具ごとの画面・ほかの道具とのファイルのやり取り
 //  - 書き出し（xlsx・JSON）を本当にダウンロードして中身を検査し、画面写真を docs/screenshots/ に保存する
 import fs from 'node:fs'; import path from 'node:path';
-import { setup, launch, connect, stopChrome, reporter, sleep, SN, TOOL, root } from './e2e-lib.mjs';
+import { setup, launch, connect, stopChrome, reporter, sleep, SN, TOOL, root, mensekiCheck } from './e2e-lib.mjs';
 // 年金ノートは画面の作りが違うので、専用のスクリプトで確かめる
 if (TOOL.id === 'nenkin') { await import('./e2e-nenkin.mjs'); process.exit(process.exitCode || 0); }
 if (TOOL.id === 'fukugyo' || TOOL.id === 'kojin') { await import('./e2e-kits.mjs'); process.exit(process.exitCode || 0); }
@@ -25,6 +25,7 @@ try {
   // ===== 1. 開く・外へ出ない =====
   await b.open();
   ok('file:// で開ける（日本語・空白入りの場所）', (await ev('location.protocol')) === 'file:' && (await ev('document.title')).startsWith(TOOL.name));
+  await mensekiCheck(b, ok);
   if (IS_N) ok('最初の画面: 質問なしで、呼び名を聞くだけ（年末調整ノートは会社員用）', (await ev('document.querySelectorAll("[data-role]").length')) === 0 && await b.exists('#w-label'));
   else ok('最初の画面: 質問は1つ（' + TOOL.roles.length + 'つの大きなボタン）', /あなたに近いものを1つ選んでください/.test(await text()) && (await ev('document.querySelectorAll("[data-role]").length')) === TOOL.roles.length);
   ok('最初の画面でも「戻る」「進む」が上にあり、灰色（押せない）', await ev('document.querySelector("#b-undo").disabled && document.querySelector("#b-redo").disabled'));

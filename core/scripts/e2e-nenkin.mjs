@@ -3,7 +3,7 @@
 //  2) 70代・年金だけ（申告不要 → 「申告しない」→ 住民税の案内 → 保管で終わる）
 //  3) 年金＋パート（給与所得が20万円超 → 申告が要る・No.1900 の要確認）
 import fs from 'node:fs'; import path from 'node:path';
-import { setup, launch, connect, stopChrome, reporter, sleep, TOOL, root } from './e2e-lib.mjs';
+import { setup, launch, connect, stopChrome, reporter, sleep, TOOL, root, mensekiCheck } from './e2e-lib.mjs';
 const env = await setup('e2e'); const { ok, done, checks } = reporter();
 // 使う人になって最初から使ってみた記録（npm run e2e:personas のとき docs/ux_trial/<回>.md に書く）
 const TRIAL = process.argv.includes('--trial') ? process.argv[process.argv.indexOf('--trial') + 1] || 'round-latest' : null;
@@ -20,6 +20,7 @@ try {
   const ipdone = async (id) => { await click('[data-act=ipdone][data-ip=' + id + ']'); await sleep(200); };
   await b.open();
   ok('file:// で開ける（日本語・空白入りの場所）', (await ev('location.protocol')) === 'file:' && (await ev('document.title')).startsWith(TOOL.name));
+  await mensekiCheck(b, ok);
   ok('画面の上に「令和8年分（2026年分）対応」', /令和8年分（2026年分）対応/.test(await text('.yearbadge')));
   ok('最初の画面: 質問は1つ（2つの大きなボタン: 自分の分／親を手伝う）', (await ev('document.querySelectorAll("[data-role]").length')) === 2);
   await shot('01-最初の画面');

@@ -72,7 +72,7 @@
   function srcHTML(s) { return s.length ? '<div class="g-src">出典: ' + s.map((x) => E(x.title) + ' ' + E(x.url)).join(' ／ ') + '</div>' : ''; }
   function toHTML(g, mode) {
     if (g.missing) return '<p class="yo">' + E(g.missing.text) + '</p>';
-    return '<h2>' + E(g.title) + '</h2><p>対象: ' + E(g.audience) + '。このノートは国税庁などの公表している決まりを、あなたが入れた内容に当てはめるだけの道具です。個別の相談には答えません。</p><ol class="guide">' +
+    return '<h2>' + E(g.title) + '</h2><p>対象: ' + E(g.audience) + '。</p><ol class="guide">' +
       g.steps.map((s) => '<li><div class="g-when">' + E(s.when) + (s.level === '要確認' ? ' <span class="yo">要確認</span>' : '') + '</div><div>' + E(mode === 'short' ? shortText(s.text) : s.text) + '</div>' + srcHTML(s.sources) + '</li>').join('') + '</ol>';
   }
   function shortText(t) { const a = String(t).split('。').filter(Boolean); return a.slice(0, 1).join('。') + '。';

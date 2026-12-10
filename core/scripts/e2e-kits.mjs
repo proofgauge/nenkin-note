@@ -2,7 +2,7 @@
 //  副業ノート: 1) 副業ライターの会社員（申告が必要・ふるさと納税・住民税は自分で納付） 2) 少額の副業の会社員（申告は不要・ワンストップ・住民税の案内） 3) パートと内職（家内労働者の特例・住宅ローン1年目）
 //  個人事業ノート: 1) ふつうの事業（申告が必要） 2) 売上が少ない事業（所得税は0円の目安） 3) ふるさと納税と住宅ローン1年目がある事業
 import fs from 'node:fs'; import path from 'node:path';
-import { setup, launch, connect, stopChrome, reporter, sleep, TOOL, root } from './e2e-lib.mjs';
+import { setup, launch, connect, stopChrome, reporter, sleep, TOOL, root, mensekiCheck } from './e2e-lib.mjs';
 const env = await setup('e2e'); const { ok, done, checks } = reporter();
 const TRIAL = process.argv.includes('--trial') ? process.argv[process.argv.indexOf('--trial') + 1] || 'round-latest' : null;
 const P = []; const persona = (name, goal) => P.push({ name, goal, from: checks.length });
@@ -22,6 +22,7 @@ try {
   const addFu = async (city, amount, one) => { await click('[data-act=addfk]'); await sleep(150); await last('[data-fu] input[data-fk=city]', city); await last('[data-fu] input[data-fk=amount]', String(amount)); await last('[data-fu] select[data-fk=onestop]', one); await sleep(100); };
   await b.open();
   ok('file:// で開ける（日本語・空白入りの場所）', (await ev('location.protocol')) === 'file:' && (await ev('document.title')).startsWith(TOOL.name));
+  await mensekiCheck(b, ok);
   ok('画面の上に「令和8年分（2026年分）対応」', /令和8年分（2026年分）対応/.test(await text('.yearbadge')));
   ok('最初の画面: 立場を選ぶ質問は無く、呼び名を入れて始めるだけ', (await ev('document.querySelectorAll("[data-role]").length')) <= 1 && await b.exists('#w-label'));
   await shot('01-最初の画面');

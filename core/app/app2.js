@@ -33,7 +33,7 @@
     const ck = SN.checklist.items(V, Y, P).items.filter((i) => ['now', 'late', 'future'].includes(i.status)).slice(0, 3);
     if (ck.length) h += '<div class="card"><h3>このあと届く物・期限</h3><ul class="steps">' + ck.map((i) => '<li>' + (i.date ? '<b>' + E(i.date) + (i.dateEnd ? '〜' + E(i.dateEnd) : '') + '</b> ' : '') + lvl(i.kind) + ' ' + E(i.title) + '</li>').join('') + '</ul><a href="#" data-tab-go="schedule">ぜんぶ見る</a></div>';
     if (f.memo) h += '<div class="card"><b>メモ</b>: ' + E(f.memo) + '</div>';
-    h += '<details class="card"><summary>このノートのきまり</summary><ul class="steps"><li>国税庁などが公表している決まりを、入れた内容に当てはめるだけです。個別の相談には答えません。決まりにはすべて出典を付けています。</li><li>はっきりしない所は「<span class="yo">要確認</span>」と出します。推測はしません。</li><li>申告書そのものは作りません。国の「確定申告書等作成コーナー」で作ります。その入力の順番を「作成コーナーの入力」に用意しています。</li></ul></details>';
+    h += '<details class="card"><summary>このノートのきまり</summary><ul class="steps"><li>国税庁などが公表している決まりを、入れた内容に当てはめます。決まりにはすべて出典を付けています。</li><li>はっきりしない所は「<span class="yo">要確認</span>」と出します。推測はしません。</li><li>申告書そのものは作りません。国の「確定申告書等作成コーナー」で作ります。その入力の順番を「作成コーナーの入力」に用意しています。</li></ul></details>';
     return h;
   }
   const lvl = (l) => A.lvl(l);
@@ -127,4 +127,13 @@
   }
   Object.assign(A.parts, { welcome, home, medical });
   Object.assign(A, { catBoxes, previewHTML, intakeHTML });
+  // 免責の「いつの制度にもとづくか」: いちばん新しい規則ファイルの年分と確認日から作る（年が変われば自動で変わる）
+  function mensekiBasis() {
+    const el = G.document && G.document.getElementById('menseki-basis'); if (!el) return;
+    const ys = SN.rules.years(); const rs = ys.length ? SN.rules.get(ys[ys.length - 1]) : null; if (!rs) return;
+    const m = /^(\d{4})-(\d{2})/.exec(rs.verifiedOn || '');
+    el.textContent = rs.label + (m ? '（' + m[1] + '年' + Number(m[2]) + '月時点）' : '') + 'の制度にもとづいて作っています。';
+    el.hidden = false;
+  }
+  if (G.document) { if (G.document.readyState === 'loading') G.document.addEventListener('DOMContentLoaded', mensekiBasis); else mensekiBasis(); }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

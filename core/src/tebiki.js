@@ -368,7 +368,6 @@
         h += srcObjsHTML(objs);
       }
     } else for (const s of x.secs) h += secHTML(s, mode, c, opt);
-    h += '<p class="tb-foot">このノートは国税庁などが公表している決まりを、入れた内容に当てはめて説明するだけです。個別の相談には答えません。</p>';
     return h + '</article>';
   }
   // ---- さがす

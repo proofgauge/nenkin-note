@@ -145,6 +145,10 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
   .nav2 { padding-top: 0; } .who { flex-wrap: nowrap; overflow-x: auto; padding: .15rem .6rem; font-size: .85rem; gap: .3rem; } .who > * { flex: 0 0 auto; } .who select { font-size: .9rem; padding: .15rem .3rem; min-height: 2.2rem; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; padding: .25rem .6rem; gap: .25rem; } .tabs button { white-space: nowrap; flex: 0 0 auto; min-height: 2.3rem; padding: .25rem .65rem; font-size: .9rem; }
 }
+
+/* 免責（どの画面でも下に1か所だけ） */
+.menseki { max-width: 64rem; margin: 1.5rem auto 0; padding: .6rem 1rem; border-top: 2px solid var(--line); font-size: .9rem; color: var(--fg); }
+.menseki summary { cursor: pointer; font-weight: bold; } .menseki ul { margin: .4rem 0 0; padding-left: 1.2rem; } .menseki li { margin: .2rem 0; }
 </style>
 </head>
 <body>
@@ -175,6 +179,7 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
 <input type="file" id="f-any" accept=".csv,.txt,.tsv,.xlsx,.json,text/csv,text/plain" hidden>
 <input type="file" id="f-prev" accept=".xlsx" hidden>
 <input type="file" id="f-biz" accept=".json,application/json" hidden>
+<details class="menseki noprint" id="menseki"><summary>免責</summary><ul><li id="menseki-basis" hidden></li><li>このノートは現状のまま提供します。内容が完全・正確であることは保証しません。</li><li>税の決まり・様式・技術は変わるため、ここに書いたことに絶対はありません。必ず国税庁の最新の情報で確かめてください。</li><li>一般的な案内で、個別の税務相談ではありません。個別のことは、税務署か税理士に相談してください。</li><li>申告する内容は、申告する人の責任で決めてください。</li><li>このノートを使ったことで生じた損害（追加の税金・加算税・受けられなかった還付などを含む）について、作った人は責任を負いません。</li><li>国・税務署などの公的機関とは関係ありません。</li></ul></details>
 <footer class="foot noprint">年金ノート v0.1.2 · MIT License · proofgauge<span id="ruleinfo"></span></footer>
 <script>globalThis.SN_TOOL = "nenkin"; globalThis.SN_VERSION = "0.1.2";
 /* ---- src/tool.js ---- */
@@ -1742,7 +1747,7 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
   function srcHTML(s) { return s.length ? '<div class="g-src">出典: ' + s.map((x) => E(x.title) + ' ' + E(x.url)).join(' ／ ') + '</div>' : ''; }
   function toHTML(g, mode) {
     if (g.missing) return '<p class="yo">' + E(g.missing.text) + '</p>';
-    return '<h2>' + E(g.title) + '</h2><p>対象: ' + E(g.audience) + '。このノートは国税庁などの公表している決まりを、あなたが入れた内容に当てはめるだけの道具です。個別の相談には答えません。</p><ol class="guide">' +
+    return '<h2>' + E(g.title) + '</h2><p>対象: ' + E(g.audience) + '。</p><ol class="guide">' +
       g.steps.map((s) => '<li><div class="g-when">' + E(s.when) + (s.level === '要確認' ? ' <span class="yo">要確認</span>' : '') + '</div><div>' + E(mode === 'short' ? shortText(s.text) : s.text) + '</div>' + srcHTML(s.sources) + '</li>').join('') + '</ol>';
   }
   function shortText(t) { const a = String(t).split('。').filter(Boolean); return a.slice(0, 1).join('。') + '。';
@@ -2122,7 +2127,6 @@ button.yg:focus-visible{outline:2px solid #1f5fbf}
         h += srcObjsHTML(objs);
       }
     } else for (const s of x.secs) h += secHTML(s, mode, c, opt);
-    h += '<p class="tb-foot">このノートは国税庁などが公表している決まりを、入れた内容に当てはめて説明するだけです。個別の相談には答えません。</p>';
     return h + '</article>';
   }
   // ---- さがす
@@ -3223,7 +3227,7 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
     const ck = SN.checklist.items(V, Y, P).items.filter((i) => ['now', 'late', 'future'].includes(i.status)).slice(0, 3);
     if (ck.length) h += '<div class="card"><h3>このあと届く物・期限</h3><ul class="steps">' + ck.map((i) => '<li>' + (i.date ? '<b>' + E(i.date) + (i.dateEnd ? '〜' + E(i.dateEnd) : '') + '</b> ' : '') + lvl(i.kind) + ' ' + E(i.title) + '</li>').join('') + '</ul><a href="#" data-tab-go="schedule">ぜんぶ見る</a></div>';
     if (f.memo) h += '<div class="card"><b>メモ</b>: ' + E(f.memo) + '</div>';
-    h += '<details class="card"><summary>このノートのきまり</summary><ul class="steps"><li>国税庁などが公表している決まりを、入れた内容に当てはめるだけです。個別の相談には答えません。決まりにはすべて出典を付けています。</li><li>はっきりしない所は「<span class="yo">要確認</span>」と出します。推測はしません。</li><li>申告書そのものは作りません。国の「確定申告書等作成コーナー」で作ります。その入力の順番を「作成コーナーの入力」に用意しています。</li></ul></details>';
+    h += '<details class="card"><summary>このノートのきまり</summary><ul class="steps"><li>国税庁などが公表している決まりを、入れた内容に当てはめます。決まりにはすべて出典を付けています。</li><li>はっきりしない所は「<span class="yo">要確認</span>」と出します。推測はしません。</li><li>申告書そのものは作りません。国の「確定申告書等作成コーナー」で作ります。その入力の順番を「作成コーナーの入力」に用意しています。</li></ul></details>';
     return h;
   }
   const lvl = (l) => A.lvl(l);
@@ -3317,6 +3321,15 @@ SN.rules.register({"ruleSetId":"2026","taxYear":2026,"label":"令和8年分","fi
   }
   Object.assign(A.parts, { welcome, home, medical });
   Object.assign(A, { catBoxes, previewHTML, intakeHTML });
+  // 免責の「いつの制度にもとづくか」: いちばん新しい規則ファイルの年分と確認日から作る（年が変われば自動で変わる）
+  function mensekiBasis() {
+    const el = G.document && G.document.getElementById('menseki-basis'); if (!el) return;
+    const ys = SN.rules.years(); const rs = ys.length ? SN.rules.get(ys[ys.length - 1]) : null; if (!rs) return;
+    const m = /^(\d{4})-(\d{2})/.exec(rs.verifiedOn || '');
+    el.textContent = rs.label + (m ? '（' + m[1] + '年' + Number(m[2]) + '月時点）' : '') + 'の制度にもとづいて作っています。';
+    el.hidden = false;
+  }
+  if (G.document) { if (G.document.readyState === 'loading') G.document.addEventListener('DOMContentLoaded', mensekiBasis); else mensekiBasis(); }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ---- app/app3.js ---- */

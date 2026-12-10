@@ -2,7 +2,7 @@
 //  1) はじめて来た人が、あてはまる物を押して、使うノートが分かる
 //  2) 申告ノート v0.3 までのファイルを持っている人が、ファイルを開いて、合うノートの案内を見る（記録は消えない）
 import fs from 'node:fs'; import path from 'node:path';
-import { setup, launch, connect, stopChrome, reporter, sleep, TOOL, root } from './e2e-lib.mjs';
+import { setup, launch, connect, stopChrome, reporter, sleep, TOOL, root, mensekiCheck } from './e2e-lib.mjs';
 const env = await setup('e2e'); const { ok, done, checks } = reporter();
 const TRIAL = process.argv.includes('--trial') ? process.argv[process.argv.indexOf('--trial') + 1] || 'round-latest' : null;
 const P = []; const persona = (name, goal) => P.push({ name, goal, from: checks.length });
@@ -12,6 +12,7 @@ try {
   inst = await launch(env.work); const b = await connect(inst, env); const { ev, click, text, tab, shot, J } = b;
   await b.open();
   ok('file:// で開ける（日本語・空白入りの場所）', (await ev('location.protocol')) === 'file:' && (await ev('document.title')).startsWith(TOOL.name));
+  await mensekiCheck(b, ok);
   ok('画面の上に「令和8年分（2026年分）対応」', /令和8年分（2026年分）対応/.test(await text('.yearbadge')));
   persona('はじめて来た人（どのノートを使えばいいか分からない）', 'あてはまる物を押して、使うノートと開き方が分かる');
   ok('最初の画面: 「どのノートを使えばいいか」と、あてはまる物の5つのボタン', /どのノートを使えばいいか/.test(await text('main h2')) && (await ev('document.querySelectorAll("[data-choose]").length')) === 5);

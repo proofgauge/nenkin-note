@@ -99,3 +99,11 @@ export function reporter() {
   const done = () => { let bad = 0; for (const [n, c, x] of checks) { console.log((c ? 'OK  ' : 'NG  ') + n + (c || x == null ? '' : '  → ' + String(x).slice(0, 400))); if (!c) bad++; } console.log('\n' + (checks.length - bad) + '/' + checks.length + ' OK' + (bad ? '（' + bad + '件 NG）' : '')); if (bad) process.exitCode = 1; return { total: checks.length, bad }; };
   return { ok, done, checks };
 }
+
+// 免責: どの画面でも下に1か所だけ。年分と時点は規則ファイルから入る
+export async function mensekiCheck(b, ok) {
+  const g = await b.ev('(()=>{const d=document.querySelectorAll("#menseki, details.menseki"); const t=d.length?d[0].textContent:""; const lab=(SN.rules.get(SN.rules.years().slice(-1)[0])||{}).label||""; return {n:d.length,t,lab}})()');
+  const t = g.t;
+  ok('免責: 画面の下に1か所（現状のまま・絶対はない・国税庁の最新・個別の相談ではない・申告は本人の責任・損害の責任を負わない・公的機関と無関係・いつの制度か）',
+    g.n === 1 && /現状のまま/.test(t) && /絶対はありません/.test(t) && /国税庁の最新/.test(t) && /税理士/.test(t) && /申告する人の責任/.test(t) && /責任を負いません/.test(t) && /加算税/.test(t) && /公的機関とは関係ありません/.test(t) && new RegExp(g.lab + '（\\d{4}年\\d{1,2}月時点）の制度にもとづいて').test(t), t.slice(0, 200));
+}
