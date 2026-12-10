@@ -21,9 +21,9 @@ test('給与が2枚: 合計してから表に当てる。1枚なら「給与所�
   const two = SN.tax.salaryCalc(2026, { salaries: [sal(600000), sal(600000)] }); assert.equal(two.paid, 1200000); assert.equal(two.shotoku, 460000); assert.equal(two.count, 2);
   const one = SN.tax.salaryCalc(2026, { salaries: [sal(1000000, { afterDed: 260000 })] }); assert.equal(one.fromSlip, 260000); assert.equal(one.level, '確定');
 });
-test('シルバー人材センター: 収入 − 経費。最低額の特例は選んだときだけ（69万円・要確認）', () => {
+test('シルバー人材センター: 収入 − 経費。最低額の特例は選んだときだけ（69万円）', () => {
   const z = SN.tax.zatsuWorkCalc(2026, { zatsuWork: [{ kind: 'silver', income: 300000, expense: 20000 }] }); assert.equal(z.shotoku, 280000);
-  const m = SN.tax.zatsuWorkCalc(2026, { zatsuWork: [{ kind: 'silver', income: 800000, expense: 20000, useMin: true }] }); assert.equal(m.expense, 690000); assert.equal(m.shotoku, 110000); assert.ok(/要確認/.test(m.notes[0]));
+  const m = SN.tax.zatsuWorkCalc(2026, { zatsuWork: [{ kind: 'silver', income: 800000, expense: 20000, useMin: true }] }); assert.equal(m.expense, 690000); assert.equal(m.shotoku, 110000); assert.ok(!/要確認/.test(m.notes[0]));
 });
 test('判定: 年金だけ150万円 → 申告不要（住民税の案内つき）', () => withTool('nenkin', () => {
   const { v, a } = person(1952, (f) => { f.pension.push(pen(1500000)); f.pensionAllWithheld = true; f.noWork = true; });

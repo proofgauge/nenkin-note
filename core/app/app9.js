@@ -24,8 +24,8 @@
   const zip = (id) => T[id].slug + '-v' + T[id].version + '.zip';
   function cards() {
     return '<div class="card hi"><h3 id="q-which">あてはまる物を1つ押してください</h3><p class="muted">いくつか当てはまるときは、いちばん近い物を。あとで別のノートも使えます（同じファイルを開けます）。</p>' +
-      '<div class="roles" role="group" aria-labelledby="q-which">' + ASK.map(([id, q, h]) => '<button class="btn" data-choose="' + id + '"><b>' + E(q) + '</b><small>' + E(h) + '</small></button>').join('') + '</div></div>' +
-      ASK.map(([id]) => '<div class="card okmsg" id="pick-' + id + '" hidden><h3>' + E(T[id].name) + 'を使います</h3><p class="big">' + E(T[id].intro) + '</p><ol class="steps"><li>配布の zip（<b>' + E(zip(id)) + '</b>）を「すべて展開」します。</li><li>中の <b>' + E(file(id)) + '</b> をダブルクリックして開きます。</li><li>最初の画面で呼び名を入れて「はじめる」を押します。</li></ol><p class="muted">' + E(MORE[id]) + '</p></div>').join('');
+      ASK.map(([id]) => '<div class="card okmsg" id="pick-' + id + '" hidden><h3>' + E(T[id].name) + 'を使います</h3><p class="big">' + E(T[id].intro) + '</p><ol class="steps"><li>配布の zip（<b>' + E(zip(id)) + '</b>）を「すべて展開」します。</li><li>中の <b>' + E(file(id)) + '</b> をダブルクリックして開きます。</li><li>最初の画面で呼び名を入れて「はじめる」を押します。</li></ol><p class="muted">' + E(MORE[id]) + '</p></div>').join('') +
+      '<div class="roles" role="group" aria-labelledby="q-which">' + ASK.map(([id, q, h]) => '<button class="btn" data-choose="' + id + '"><b>' + E(q) + '</b><small>' + E(h) + '</small></button>').join('') + '</div>' + '</div>';
   }
   function mine() {
     const { V } = A.state(); if (!V || !V.people.length) return '';
@@ -45,9 +45,11 @@
       '<div class="card"><h3>前の「申告ノート」（v0.3 まで）で作ったファイルを持っている人</h3><p>「保存したファイルを開く」で開くと、入っている記録に合うノートを案内します。ファイルは書き換えません。</p><p class="row"><button class="btn sec" data-act="open">保存したファイルを開く</button></p></div>' + mine();
   }
   Object.assign(A.parts, { welcome: chooser, home: chooser });
+  // 選んだ結果は、選ぶボタンの上（すぐ下の位置）に出す。画面はいちばん上に戻し、上の帯が何も隠さないようにする。
+  function revealBelowTop() { window.scrollTo({ top: 0, behavior: 'auto' }); }
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-choose]'); if (!b) return; ev.preventDefault();
     for (const [id] of ASK) { const el = $('#pick-' + id); if (el) el.hidden = id !== b.dataset.choose; }
-    const t = $('#pick-' + b.dataset.choose); if (t) { t.scrollIntoView({ block: 'nearest' }); t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+    const t = $('#pick-' + b.dataset.choose); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); revealBelowTop(); }
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

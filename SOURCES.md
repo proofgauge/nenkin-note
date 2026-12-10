@@ -38,7 +38,7 @@
 | N-009 | 給与所得控除額と給与所得の金額（令和8年分）（table=2200000,fixed,740000,3600000,rate,0.3,80000,6600000,rate,0.2,440000,8500000,rate,0.1,1100000,,fixed,1950000, special=741000,zero,2191000,minus,740000,2193000,flat,1451000,2196000,flat,1453000,2200000,flat,1456000, round4000Below=6600000） | 要確認: 660万円未満は別表第五の表と1,000円未満の違いが出ることがあります。源泉徴収票の「給与所得控除後の金額」が書いてあればそれが正しい額です。 | NTA-1410, NENCHO-R8-CHANGES |
 | P-006 | 所得金額調整控除（給与と年金の両方がある人）（cap=100000, base=100000） | 確認済み | KC-CHOSEI, NTA-1411 |
 | P-007 | 公的年金等に係る申告不要制度の3つの条件（pensionMax=4000000, otherIncomeMax=200000） | 確認済み | KC-FUYOU-SEIDO, NTA-1600 |
-| P-008 | 家内労働者等の必要経費の最低保障（令和8年分は69万円）（minimum=690000, withSalaryNone=true） | 要確認: 案内の本文は令和7年分（65万円）。令和8年分は最低額を69万円に読み替えて計算しているので、令和8年分の案内で確かめる | NENCHO-R8-CHANGES, KC-SILVER, KC-KANAI, KC-KANAI-NYURYOKU |
+| P-008 | 家内労働者等の必要経費の最低保障（令和8年分は69万円）（minimum=690000, withSalaryNone=true） | 確認済み | NENCHO-R8-CHANGES, KISO-R8-QA, KC-SILVER, KC-KANAI, KC-KANAI-NYURYOKU |
 | K-001 | 給与所得者が確定申告をしなければならない場合（副業など）（salaryMax=20000000, otherIncomeMax=200000, selfMax=1500000） | 確認済み | NTA-1900, KC-KYUYO-HITSUYO |
 | K-002 | ふるさと納税: ワンストップ特例と寄附金控除（maxCities=5, floor=2000, limitRate=0.4, deadlineMonthDay=01-10） | 要確認: 期限の1月10日は自治体の案内で確かめる。住民税の控除額はこのノートでは計算しない | NTA-1155, SOUMU-FURU-NAGARE, KC-FURU-NYURYOKU, FURU-1007 |
 | K-003 | 住宅ローン控除（1年目）の確定申告と必要書類（） | 要確認: 控除の要件・限度額は住宅の種類と入居年で違う。作成コーナーの入力と国税庁の案内で確かめる | NTA-1211-1, NTA-KURASHI-HOME, KC-JUTAKU, NTA-1210 |

@@ -1,6 +1,6 @@
 # core（共通の中身の写し）
 
-このフォルダは、申告ノート（shinkoku-note）のリポジトリから scripts/export-core.js で写した物です（写した元: shinkoku-note 0263ae1）。
+このフォルダは、申告ノート（shinkoku-note）のリポジトリから scripts/export-core.js で写した物です（写した元: shinkoku-note 2c77f81）。
 5つのノート（年金・副業・個人事業・医療費・年末調整）と、入口の申告ノートは、計算・画面の部品・保存の形をこの共通の中身で持ち、src/tool.js で見せる画面だけを変えています。
 
 直すときは、ここではなく shinkoku-note の側を直して、もう一度写してください。

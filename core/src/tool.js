@@ -7,7 +7,7 @@
   const COMMON_YOUGO = ['確定申告', '還付申告', '源泉徴収票', '収入', '所得', '控除', '確定申告書等作成コーナー', 'e-Tax', 'マイナポータル'];
   const TOOLS = {
     shinkoku: {
-      id: 'shinkoku', name: '申告ノート', logo: '申', slug: 'shinkoku-note', version: '0.5.0', key: 'shinkoku-note.v1',
+      id: 'shinkoku', name: '申告ノート', logo: '申', slug: 'shinkoku-note', version: '0.5.1', key: 'shinkoku-note.v1',
       what: 'どのノートを使えばいいか',
       intro: '確定申告の準備を、目的に合わせた5つのノートに分けました。このページで、あなたに合うノートが分かります。',
       roles: ['pension'],
@@ -21,7 +21,7 @@
       nta: false
     },
     iryouhi: {
-      id: 'iryouhi', name: '医療費ノート', logo: '医', slug: 'iryouhi-note', version: '0.1.2', key: 'iryouhi-note.v1',
+      id: 'iryouhi', name: '医療費ノート', logo: '医', slug: 'iryouhi-note', version: '0.1.3', key: 'iryouhi-note.v1',
       what: '医療費控除の準備',
       intro: '1年の医療費をまとめて、医療費控除の準備をするノートです。',
       roles: ['self', 'helper'],
@@ -36,7 +36,7 @@
       nta: true
     },
     nenmatsu: {
-      id: 'nenmatsu', name: '年末調整ノート', logo: '年', slug: 'nenmatsu-note', version: '0.1.2', key: 'nenmatsu-note.v1',
+      id: 'nenmatsu', name: '年末調整ノート', logo: '年', slug: 'nenmatsu-note', version: '0.1.3', key: 'nenmatsu-note.v1',
       what: '会社員の年末調整',
       intro: '会社員の年末調整で、勤務先に出す申告書と、そろえる証明書を確かめるノートです。',
       roles: ['employee'],
@@ -50,7 +50,7 @@
       nta: false
     },
     fukugyo: {
-      id: 'fukugyo', name: '副業ノート', logo: '副', slug: 'fukugyo-note', version: '0.1.0', key: 'fukugyo-note.v1',
+      id: 'fukugyo', name: '副業ノート', logo: '副', slug: 'fukugyo-note', version: '0.1.1', key: 'fukugyo-note.v1',
       what: '会社員の副業の確定申告',
       intro: '会社員が副業の収入を得たときの確定申告を、手引きを見ながら8つの段で終わらせるノートです。ふるさと納税・住宅ローン控除・医療費もここで扱えます。',
       roles: ['employee'],
@@ -65,7 +65,7 @@
       nta: false
     },
     kojin: {
-      id: 'kojin', name: '個人事業ノート', logo: '事', slug: 'kojin-jigyo-note', version: '0.1.0', key: 'kojin-jigyo-note.v1',
+      id: 'kojin', name: '個人事業ノート', logo: '事', slug: 'kojin-jigyo-note', version: '0.1.1', key: 'kojin-jigyo-note.v1',
       what: '個人事業（白色申告）の確定申告',
       intro: '個人事業の人が、売上と経費をまとめて、白色申告の確定申告を8つの段で終わらせるノートです。収支内訳書の転記メモも作れます。',
       roles: ['business'],
@@ -80,7 +80,7 @@
       nta: false
     },
     nenkin: {
-      id: 'nenkin', name: '年金ノート', logo: '金', slug: 'nenkin-note', version: '0.1.1', key: 'nenkin-note.v1',
+      id: 'nenkin', name: '年金ノート', logo: '金', slug: 'nenkin-note', version: '0.1.2', key: 'nenkin-note.v1',
       what: '年金をもらう人の確定申告',
       intro: '年金をもらう人（退職した年・働きながらの人も）の確定申告を、手引きを見ながら8つの段で終わらせるノートです。',
       roles: ['pension', 'helper'],

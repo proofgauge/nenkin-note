@@ -59,7 +59,7 @@
         if (salPaid >= p8.minimum) notes.push(who + ': 給与の収入が最低額（' + SN.util.yen(p8.minimum) + '）以上のため、必要経費の特例は使えません（実際の必要経費で計算）。');
         else {
           const floor = Math.min(x.income, Math.max(0, p8.minimum - salDed));
-          if (ex < floor) { ex = floor; notes.push(who + ': 必要経費を特例の最低額 ' + SN.util.yen(floor) + ' で計算' + (salPaid ? '（給与があるため ' + SN.util.yen(p8.minimum) + ' − 給与所得控除額 ' + SN.util.yen(salDed) + '）' : '') + '（要確認）。'); }
+          if (ex < floor) { ex = floor; notes.push(who + ': 必要経費を特例の最低額 ' + SN.util.yen(floor) + ' で計算' + (salPaid ? '（給与があるため ' + SN.util.yen(p8.minimum) + ' − 給与所得控除額 ' + SN.util.yen(salDed) + '）' : '') + '。'); }
         }
       }
       income += x.income; expense += ex; withheld += x.withheld || 0;

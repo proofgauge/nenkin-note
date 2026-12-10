@@ -122,7 +122,7 @@ try {
     await setVal('[data-zat] input[data-zk=income]', '500000'); await setVal('[data-zat] input[data-zk=expense]', '10000');
     await check('[data-zat] input[data-zk=useMin]', true); await sleep(200);
     const wt = await text();
-    ok('内職の特例: 給与があるので最低額 69万円 − 給与所得控除 40万円 ＝ 29万円が経費、所得 210,000円（要確認つき）', /290,000円/.test(wt) && /210,000円/.test(wt) && /要確認/.test(wt), wt.slice(0, 300));
+    ok('内職の特例: 給与があるので最低額 69万円 − 給与所得控除 40万円 ＝ 29万円が経費、所得 210,000円', /290,000円/.test(wt) && /210,000円/.test(wt) && !/で計算（[^）]*）?（要確認）|最低額[^。]*（要確認）/.test(wt), wt.slice(0, 300));
     await tab('kojo'); await radio('housing', 'first'); await sleep(150);
     await tab('docs');
     ok('書類: 住宅ローン1年目の年末残高等証明書・契約書の写しが出る', /年末残高等証明書/.test(await text()) && /登記事項証明書/.test(await text()));

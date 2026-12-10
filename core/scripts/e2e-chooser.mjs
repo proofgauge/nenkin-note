@@ -22,7 +22,17 @@ try {
     const t = await text('#pick-' + id);
     ok(name + ': 押すと、使うノート・zipの名前・開くファイルの名前が出る（ほかの結果は閉じる）', new RegExp(name + 'を使います').test(t) && new RegExp(name + '\\.html').test(t) && /\.zip/.test(t) && kw.test(t) && (await ev('document.querySelectorAll(".card.okmsg:not([hidden])").length')) === 1, t.slice(0, 160));
   }
-  await click('[data-choose=fukugyo]'); await sleep(150); await shot('02-選ぶと、使うノートが出る');
+  const vis = async (label) => { const g = await ev("(()=>{const top=document.getElementById('top').getBoundingClientRect(); const pick=document.querySelector('.card.hi').getBoundingClientRect(); const btn=document.querySelector('[data-choose]').getBoundingClientRect(); const res=[...document.querySelectorAll('.card.okmsg:not([hidden])')][0]; const rb=res?res.getBoundingClientRect():null; return {bar:Math.round(top.bottom), pick:Math.round(pick.top), btn:Math.round(btn.top), resTop:rb?Math.round(rb.top):null, vh:innerHeight, sy:Math.round(scrollY)}})()");
+    ok(label + ': 上の帯が、選ぶボタンの上のふちを隠さない（ボタンの上 ' + g.btn + 'px ≧ 帯の下 ' + g.bar + 'px）', g.btn >= g.bar - 1 && g.pick >= g.bar - 1, J(g));
+    ok(label + ': 選んだ結果の見出し（「〜を使います」）が画面に入っている', g.resTop != null && g.resTop >= g.bar - 1 && g.resTop + 40 <= g.vh, J(g)); };
+  await vis('パソコンの幅');
+  await click('[data-choose=fukugyo]'); await sleep(200);
+  await shot('02-選ぶと、使うノートが出る');
+  await b.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await sleep(250);
+  await ev('window.scrollTo(0,0)'); await click('[data-choose=nenkin]'); await sleep(250);
+  await vis('スマホの幅');
+  await shot('02b-スマホの幅で選んだ');
+  await b.send('Emulation.setDeviceMetricsOverride', { width: 1180, height: 900, deviceScaleFactor: 1, mobile: false }); await sleep(200);
   persona('申告ノート v0.3 までのファイルを持っている人', 'ファイルを開く → 入っている記録に合うノートが分かる → 記録は消えていない');
   const fixture = JSON.parse(fs.readFileSync(path.join(env.dir, 'examples', 'v0.3の申告ノートのファイルの例（架空）.json'), 'utf8'));
   const want = { med: 0, pen: 0 }; for (const y of Object.keys(fixture.filings)) for (const k of Object.keys(fixture.filings[y])) { const f = fixture.filings[y][k]; want.med += (f.medical || []).length + (f.transport || []).length + (f.selfmed || []).length; want.pen += (f.pension || []).length; }

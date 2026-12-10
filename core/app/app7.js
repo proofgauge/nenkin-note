@@ -131,7 +131,7 @@
       '<label><span class="l">収入（1年の合計・円）</span><input data-zk="income" inputmode="numeric" value="' + val(z.income) + '"></label>' +
       '<label><span class="l">必要経費（円）</span><input data-zk="expense" inputmode="numeric" value="' + val(z.expense) + '"></label>' +
       '<label><span class="l">源泉徴収税額（あれば・円）</span><input data-zk="withheld" inputmode="numeric" value="' + val(z.withheld) + '"></label></div>' +
-      ((UI.zatMin || ['silver']).includes(z.kind) ? '<label class="rowl"><input type="checkbox" data-zk="useMin"' + (z.useMin ? ' checked' : '') + '> 必要経費の最低額（家内労働者等の特例）で計算する <span class="yo">要確認</span></label>' : '') +
+      ((UI.zatMin || ['silver']).includes(z.kind) ? '<label class="rowl"><input type="checkbox" data-zk="useMin"' + (z.useMin ? ' checked' : '') + '> 必要経費の最低額（家内労働者等の特例）で計算する</label>' : '') +
       '<button class="btn small sec" data-act="delzat" data-id="' + E(z.id) + '">これを消す</button></div>').join('');
     h += '<button class="btn sec" data-act="addzat">' + E(UI.zatAdd || '仕事の報酬を足す') + '</button>';
     if (zw.has) h += '<p class="big">仕事の雑所得: <b>' + U.yen(zw.shotoku) + '</b> ' + A.lvl('目安') + '</p><p class="muted">収入 ' + U.yen(zw.income) + ' − 必要経費 ' + U.yen(zw.expense) + '</p>' + zw.notes.map((x) => '<p class="muted">' + E(x) + '</p>').join('');
