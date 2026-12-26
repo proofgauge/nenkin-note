@@ -135,3 +135,74 @@ test('ブラウザの保存失敗はファイルの保存結果と分けて表�
   A.saveNow();
   assert.match(element('#savestate').innerHTML, /このパソコンに自動保存 ✓/);
 });
+
+test('保存直前に別タブの変更を検出し、消去・履歴・ファイル保存も止める', async () => {
+  const { A, entries, note, element, writes } = session();
+  A.saveNow();
+  await A.chooseFile();
+  const previous = entries.get(A.SNAP);
+  const newer = JSON.stringify(note('newer'));
+  entries.set(A.KEY, newer);
+  A.state().V.fixture = 'unsaved';
+  A.saveNow();
+  A.snapshot('競合後');
+  assert.equal(A.clearLocal(), false);
+  await A.chooseFile();
+  await tick();
+  assert.equal(A.state().V.fixture, 'unsaved');
+  assert.equal(entries.get(A.KEY), newer);
+  assert.equal(entries.get(A.SNAP), previous);
+  assert.equal(A.fileInfo().handle, false);
+  assert.equal(writes.length, 1);
+  assert.match(element('#savestate').innerHTML, /別のタブ/);
+  assert.match(element('#savestate').innerHTML, /data-act="backup"/);
+  assert.doesNotMatch(element('#savestate').innerHTML, /自動保存 ✓/);
+});
+
+test('別のタブで消したノートは古い画面の保存で復活しない', () => {
+  const { A, entries, note, element } = session();
+  A.saveNow();
+  entries.clear();
+  A.replaceAll(note('replacement'), '読み込み');
+  A.saveNow();
+  assert.equal(entries.size, 0);
+  assert.match(element('#savestate').innerHTML, /再読み込み/);
+});
+
+test('保存先の書き込み中に別タブで変更されたら確定しない', async () => {
+  const { A, entries, handle, note } = session();
+  let resume, commits = 0, aborted = 0;
+  handle.createWritable = async () => ({
+    write: async () => new Promise(r => { resume = r; }),
+    close: async () => { commits++; },
+    abort: async () => { aborted++; }
+  });
+  const pending = A.chooseFile();
+  await tick();
+  entries.set(A.KEY, JSON.stringify(note('another')));
+  resume();
+  await pending;
+  assert.equal(aborted, 1);
+  assert.equal(commits, 0);
+  assert.equal(A.fileInfo().handle, false);
+});
+
+test('自分で消した後は同じタブで新しく始められる', () => {
+  const { A, win, entries, note } = session();
+  win.localStorage.removeItem = key => entries.delete(key);
+  A.saveNow();
+  assert.equal(A.clearLocal(), true);
+  A.set({ V: null });
+  A.set({ V: note('fresh') });
+  A.saveNow();
+  assert.equal(JSON.parse(entries.get(A.KEY)).fixture, 'fresh');
+});
+
+test('読めない保存データを新規入力で上書きしない', () => {
+  const { A, entries, element } = session();
+  entries.set(A.KEY, '{broken');
+  assert.equal(A.loadLocal(), null);
+  A.saveNow();
+  assert.equal(entries.get(A.KEY), '{broken');
+  assert.match(element('#savestate').innerHTML, /読み込めません/);
+});
