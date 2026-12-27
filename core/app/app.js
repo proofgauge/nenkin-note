@@ -29,11 +29,18 @@
   function replaceAll(v, label) { switchNote(); const before = V ? JSON.stringify(V) : null; if (before) { snapshot('「' + label + '」の前'); HI.record(H, before, label); } V = v; Y = v.settings.year || defaultYear(); P = v.settings.filer && M.person(v, v.settings.filer) ? v.settings.filer : (v.people[0] && v.people[0].id) || null; M.useMask(v.settings.mask); dirty = true; preview = null; intake = null; save(); }
   // ---- 保存: このパソコン（自動）・前の状態（自動）・ファイル（自動または控え）
   let saveT = null;
+  let lastDownload = null, readVersion = 0;
+  // 未完了の読み込みは、選んだ時点のノート・対象者・年にだけ反映する。
+  function beginRead() {
+    const version = ++readVersion, note = V, year = Y, person = P;
+    return () => version === readVersion && note === V && year === Y && person === P;
+  }
   // このタブが最後に読んだか、保存できたデータだけを更新の基準にする。
   let localVersion = null, stopped = false;
   const changedElsewhere = '別のタブでノートが更新または削除されたため、自動保存を止めました。必要な変更は「控えを保存」で残してから、画面を再読み込みしてください。';
   function stopLocal(reason) {
     if (!stopped) {
+      readVersion++;
       clearTimeout(saveT);
       detachFile();
       stopped = true;
@@ -70,6 +77,7 @@
   }
   function clearLocal() {
     if (!sameNote()) return false;
+    readVersion++;
     try {
       localStorage.removeItem(SNAP);
       localStorage.removeItem(KEY);
@@ -97,9 +105,16 @@
   }
   function snapshots() { try { return JSON.parse(localStorage.getItem(SNAP) || '[]'); } catch (e) { return []; } }
   function snapshot(label) {
-    if (!V || !sameNote()) return; lastSnapAt = Date.now();
+    if (!V || !sameNote()) return false;
     let list = HI.addSnapshot(snapshots(), { at: new Date().toISOString(), label: label || '自動', data: JSON.stringify(V), summary: summary(V) });
-    for (let i = 0; i < 25; i++) { try { localStorage.setItem(SNAP, JSON.stringify(list)); return; } catch (e) { if (list.length <= 1) return; list = list.slice(0, -1); } }
+    while (list.length) {
+      try {
+        localStorage.setItem(SNAP, JSON.stringify(list));
+        lastSnapAt = Date.now();
+        return true;
+      } catch (e) { list = list.slice(0, -1); }
+    }
+    return false;
   }
   function summary(v) { let n = 0; for (const y of Object.keys(v.filings)) for (const k of Object.keys(v.filings[y])) { const f = v.filings[y][k]; n += (f.medical || []).length + (f.transport || []).length + (f.selfmed || []).length; } return v.people.map((p) => p.label).join('・') + '／医療費など ' + n + '件'; }
   // ファイルへの自動保存（File System Access API。使えないブラウザでは「控え」をダウンロード）
@@ -114,6 +129,8 @@
     fileHandle = null; fileName = ''; fileErr = ''; lastFile = null;
   }
   function switchNote() {
+    readVersion++;
+    lastDownload = null;
     clearTimeout(saveT);
     detachFile();
     if (!stopped) localErr = '';
@@ -197,7 +214,16 @@
       } finally { db.close(); }
     } catch (e) { /* 保存先を記憶できない環境でも利用可能 */ }
   }
-  function backup() { if (!V) return; dl(TN + '_' + U.todayISO() + '.json', JSON.stringify(V, null, 1), 'application/json'); lastFile = new Date(); dirty = false; updateTop(); toast('控えを保存しました（ダウンロード）'); }
+  function backup() {
+    if (!V) return;
+    // ダウンロードは完了を検知できない。接続中のファイルの保存結果とは分ける。
+    if (!fileHandle) saveNow();
+    dl(TN + '_' + U.todayISO() + '.json', JSON.stringify(V, null, 1), 'application/json');
+    lastDownload = new Date();
+    if (!fileHandle && localSaved && !stopped) dirty = false;
+    updateTop();
+    toast('控えのダウンロードを始めました。保存先でファイルを確認してください');
+  }
   function dl(name, data, mime) { const b = new Blob([data], { type: mime }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
   // 印刷用の別の画面（開けないときはファイルとして保存）
   function openDoc(html, name) { const b = new Blob([html], { type: 'text/html' }); const url = URL.createObjectURL(b); const w = G.open(url, '_blank'); if (!w) { dl(name, html, 'text/html'); toast('印刷用のファイルを保存しました。開いて印刷してください'); } else toast('印刷用の画面を開きました'); setTimeout(() => URL.revokeObjectURL(url), 60000); return !!w; }
@@ -217,7 +243,7 @@
       (localSaved ? '<span>このパソコンに自動保存 ✓</span>' : '<span>このパソコンのノート</span>');
     if (fileHandle) h += fileErr === 'need' ? ' <span class="warn">ファイル「' + E(fileName) + '」への保存を止めています</span> <button class="btn small" data-act="reconnect">つなぎ直す</button>' : fileErr ? ' <span class="warn">' + E(fileErr) + '</span>' : ' ／ ファイル「' + E(fileName) + '」' +
       (lastFile && !dirty ? 'に保存済み ✓ ' + hhmm(lastFile) : 'に保存中…');
-    else h += ' ／ ファイルの控え: ' + (lastFile ? hhmm(lastFile) : 'まだ') + (dirty ? ' <span class="warn">（そのあと変更あり）</span> <button class="btn small" data-act="backup">控えを保存</button>' : '');
+    else h += ' ／ ファイルの控え: ' + (lastDownload ? hhmm(lastDownload) + 'にダウンロード開始（保存先で確認）' : 'まだ') + (dirty ? ' <span class="warn">（そのあと変更あり）</span> <button class="btn small" data-act="backup">控えを保存</button>' : '');
     s.innerHTML = h;
   }
   // ---- 表示の部品
@@ -276,7 +302,7 @@
       switchNote(); V = o.V; dirty = false; H = HI.create(60);
     } if ('Y' in o) Y = o.Y; if ('P' in o) P = o.P; if ('preview' in o) preview = o.preview; if ('intake' in o) intake = o.intake; if ('guideKind' in o) guideKind = o.guideKind; if ('welcomeRole' in o) welcomeRole = o.welcomeRole; if ('TAB' in o) TAB = o.TAB; },
     getPreview: () => preview, getIntake: () => intake, getGuideKind: () => guideKind, getWelcomeRole: () => welcomeRole,
-    loadLocal, clearLocal,
+    beginRead, loadLocal, clearLocal,
     parts: {}
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
