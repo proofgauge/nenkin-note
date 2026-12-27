@@ -142,7 +142,7 @@
       case 'docsame': { const ds = A.F(true).documents; const left = ds.filter((d) => !d.location); if (!left.length) { A.toast('置き場所はもう全部決まっています'); return; } const first = (ds.find((d) => d.location) || {}).location || '';
         A.ask('空いている置き場所をうめる', '<p>置き場所が空いている書類 ' + left.length + 'つを、同じ場所にします。</p><label><span class="l">置き場所</span><input name="place" data-mask value="' + U.esc(first) + '" placeholder="例: 仏壇の引き出し"></label>', [{ label: 'この場所にする', value: 'ok' }, { label: 'やめる', value: 'cancel', sec: true }]).then((r) => { const v = r && r.value === 'ok' ? String(r.form.place || '').trim() : ''; if (!v) return; A.mutate('置き場所' + left.length + 'つの記入', () => { for (const d of A.F(true).documents) if (!d.location) d.location = v; }); A.render(); A.toast(left.length + 'つの書類の置き場所を「' + v + '」にしました'); }); return; }
       case 'kcdone': A.mutate('入力順ガイドを済みにする', () => { A.F(true)[A.kcFlag()] = true; }); A.render(); return;
-      case 'wipe': { const r = await A.ask('このパソコンから消しますか？', '<p>このパソコンのブラウザから、このノートの中身と「前の状態」をすべて消します。保存したファイルは消えません。</p>', [{ label: '消す', value: 'ok', ng: true }, { label: 'やめる', value: 'cancel', sec: true }]); if (!r) return; localStorage.removeItem(A.KEY); localStorage.removeItem(A.SNAP); A.set({ V: null, Y: null, P: null, preview: null, intake: null }); A.render(); A.toast('このパソコンから消しました'); return; }
+      case 'wipe': { const r = await A.ask('このパソコンから消しますか？', '<p>このパソコンのブラウザから、このノートの中身と「前の状態」をすべて消します。保存したファイルは消えません。</p>', [{ label: '消す', value: 'ok', ng: true }, { label: 'やめる', value: 'cancel', sec: true }]); if (!r || r.value !== 'ok') return; if (!A.clearLocal()) return; A.set({ V: null, Y: null, P: null, preview: null, intake: null }); A.render(); A.toast('このパソコンから消しました'); return; }
       case 'addmed': {
         const cats = $$('input[name=m-cat]:checked').map((c) => c.value);
         try {
@@ -195,7 +195,11 @@
       case 'choosefile': return A.chooseFile();
       case 'stopfile': return A.stopFile();
       case 'reconnect': return A.reconnectFile();
-      case 'snapnow': A.snapshot('手で取っておいた'); A.render(); A.toast('いまの状態を取っておきました'); return;
+      case 'snapnow': {
+        const saved = A.snapshot('手で取っておいた'); A.render();
+        A.toast(saved ? 'いまの状態を取っておきました' : '前の状態を保存できませんでした。「控えを保存」でファイルに残してください');
+        return;
+      }
       case 'emptytrash': { const n = (V.trash || []).length; const r = await A.ask('ゴミ箱を空にしますか？', '<p>ゴミ箱の ' + n + '件を消します。すぐなら「戻る」で戻せます。</p>', [{ label: '空にする', value: 'ok', ng: true }, { label: 'やめる', value: 'cancel', sec: true }]); if (!r) return; A.mutate('ゴミ箱を空にする（' + n + '件）', () => { V.trash = []; }, { year: false }); A.render(); return; }
       case 'maskmenu': { const s = lastSel && (lastSel.kind === 'row' || document.contains(lastSel.el)) ? lastSel : null; if (!s) { A.toast('伏せたい文字を選んでから押してください（入力欄の中や、一覧の行の中）'); return; } const r = el.getBoundingClientRect(); openMenu(r.left, r.bottom + 2, { sel: s, row: null }); return; }
     }
@@ -257,14 +261,27 @@
   });
   document.addEventListener('input', (ev) => { const el = ev.target; if (el.id === 'm-payee') { const g = SN.importer.guessCategory(el.value); if (g) $$('input[name=m-cat]').forEach((c) => { c.checked = c.value === g; }); } });
   // ---- ファイル
-  async function readFile(inp) { const file = inp.files[0]; inp.value = ''; if (!file) return null; return { name: file.name, u8: new Uint8Array(await file.arrayBuffer()) }; }
+  async function readFile(inp) {
+    const file = inp.files[0]; inp.value = '';
+    if (!file) return null;
+    const current = A.beginRead();
+    try {
+      const bytes = await file.arrayBuffer();
+      return current() ? { name: file.name, u8: new Uint8Array(bytes), current } : null;
+    } catch (e) {
+      if (current()) A.toast('ファイルを読み込めませんでした。もう一度選んでください');
+      return null;
+    }
+  }
   // 別のノートを開く: 先に「前の状態」を取り、合わせるか入れ替えるかを聞く
-  async function openNote(v2, name) {
+  async function openNote(v2, name, current) {
     const { V } = S();
     if (!V || !V.people.length) { A.set({ V: v2, Y: v2.settings.year || A.defaultYear(), P: v2.settings.filer && M.person(v2, v2.settings.filer) ? v2.settings.filer : v2.people[0] && v2.people[0].id }); M.useMask(v2.settings.mask); A.saveNow(); A.snapshot('開いたとき'); A.setTab('home'); A.toast('開きました: ' + name); return; }
-    A.snapshot('「' + name + '」を開く前');
-    const r = await A.ask('別のノートを開きます', '<p>「' + E(name) + '」を開きます。いまのノートは「前の状態」に取っておきました。</p><ul><li><b>合わせる</b>: いまのノートに、ファイルの記録を足します（同じ記録は二重に入れません）。</li><li><b>入れ替える</b>: いまのノートを閉じて、ファイルの中身にします。</li></ul>', [{ label: '合わせる', value: 'merge' }, { label: '入れ替える', value: 'replace', sec: true }, { label: 'やめる', value: 'cancel', sec: true }]);
-    if (!r) return;
+    const saved = A.snapshot('「' + name + '」を開く前');
+    const notice = saved ? 'いまのノートは「前の状態」に取っておきました。' :
+      '前の状態を保存できませんでした。現在の入力を残すには「やめる」を押して「控えを保存」を使ってください。';
+    const r = await A.ask('別のノートを開きます', '<p>「' + E(name) + '」を開きます。' + notice + '</p><ul><li><b>合わせる</b>: いまのノートに、ファイルの記録を足します（同じ記録は二重に入れません）。</li><li><b>入れ替える</b>: いまのノートを閉じて、ファイルの中身にします。</li></ul>', [{ label: '合わせる', value: 'merge' }, { label: '入れ替える', value: 'replace', sec: true }, { label: 'やめる', value: 'cancel', sec: true }]);
+    if (!r || !current()) return;
     if (r.value === 'merge') { const res = A.mutate('「' + name + '」と合わせる', () => M.merge(V, v2), { year: false }); A.render(); A.toast(res.added + '件を足しました。やめるときは「戻る」'); return; }
     A.replaceAll(v2, '「' + name + '」を開く'); A.setTab('home'); A.toast('開きました: ' + name + '。元のノートに戻すときは「戻る」');
   }
@@ -274,31 +291,44 @@
     A.set({ intake: items.length ? { kind: 'json', items, i: 0, added: 0, skipped: 0, masked: pv.masked || 0 } : null, preview: hasRest ? rest : (items.length ? null : pv) });
   }
   function boot() {
-    $('#f-json').addEventListener('change', async (ev) => { const r = await readFile(ev.target); if (!r) return; try { const v = M.load(SN.importer.decodeText(r.u8)); await openNote(v, r.name); if (v.maskedOnLoad) A.toast('開きました。番号らしきもの ' + v.maskedOnLoad + 'か所を伏せました'); } catch (e) { A.toast('開けません: ' + e.message.split('\n')[0]); } });
+    $('#f-json').addEventListener('change', async (ev) => {
+      const r = await readFile(ev.target); if (!r || !r.current()) return;
+      try {
+        const v = M.load(SN.importer.decodeText(r.u8));
+        await openNote(v, r.name, r.current);
+        if (v.maskedOnLoad && S().V === v) A.toast('開きました。番号らしきもの ' + v.maskedOnLoad + 'か所を伏せました');
+      } catch (e) { A.toast('開けません: ' + e.message.split('\n')[0]); }
+    });
     $('#f-any').addEventListener('change', async (ev) => {
-      const r = await readFile(ev.target); if (!r) return; const { V, Y, P } = S(); let pv;
+      const r = await readFile(ev.target); if (!r || !r.current()) return; const { V, Y, P } = S(); let pv;
       try {
         if (/\.json$/i.test(r.name)) {
           const txt = SN.importer.decodeText(r.u8); let obj = null; try { obj = JSON.parse(txt); } catch (e) { /* 下で知らせる */ }
           if (obj && SN.ocr.isOcr(obj)) { let masked = 0; const items = SN.ocr.candidates(obj, Y).map((c) => { c.lines = c.lines.map((l) => { const m = SN.guard.apply(l, V.settings.mask); masked += m.hits.length; return m.text; }); if (c.cand) { c.cand.payee = SN.guard.clean(c.cand.payee, V.settings.mask); } return c; }); A.set({ intake: { kind: 'ocr', items, i: 0, added: 0, skipped: 0, masked }, preview: null }); A.render(); const n = $('#intake'); if (n) n.scrollIntoView(); return; }
-          if (obj && obj.app === 'shinkoku-note') { await openNote(M.load(obj), r.name); return; }
+          if (obj && obj.app === 'shinkoku-note') { await openNote(M.load(obj), r.name, r.current); return; }
           pv = SN.importer.previewJSON(V, Y, P, txt); if (!pv.error) { startIntakeFromJSON(pv); A.render(); const n = $('#intake') || $('#preview'); if (n) n.scrollIntoView(); return; }
         } else if (/\.xlsx$/i.test(r.name)) {
           const wb = await SN.xlsx.readWorkbook(r.u8);
-          if (wb.sheets.some((s) => s.name === SN.medical.FORM.sheet)) pv = SN.importer.previewForm(V, Y, P, await SN.medical.parseForm(r.u8));
+          if (!r.current()) return;
+          if (wb.sheets.some((s) => s.name === SN.medical.FORM.sheet)) {
+            const parsed = await SN.medical.parseForm(r.u8);
+            if (!r.current()) return;
+            pv = SN.importer.previewForm(V, Y, P, parsed);
+          }
           else pv = SN.importer.previewText(V, Y, P, SN.xlsx.cellsToRows(wb.sheets[0].cells).map((row) => row.map((c) => typeof c === 'number' && c > 20000 && c < 80000 ? U.serialToISO(c) : String(c)).join('\t')).join('\n'));
         } else pv = SN.importer.previewText(V, Y, P, SN.importer.decodeText(r.u8));
       } catch (e) { pv = { items: [], error: e.message }; }
+      if (!r.current()) return;
       A.set({ preview: pv }); const el = $('#preview'); if (el) el.innerHTML = A.previewHTML();
     });
-    $('#f-biz').addEventListener('change', async (ev) => { const r = await readFile(ev.target); if (!r) return; const { V, Y, P } = S(); const pv = SN.importer.previewJSON(V, Y, P, SN.importer.decodeText(r.u8)); A.set({ preview: pv.error ? pv : Object.assign({}, pv, { items: [], transport: [], documents: [] }) }); const el = $('#preview'); if (el) el.innerHTML = A.previewHTML(); });
+    $('#f-biz').addEventListener('change', async (ev) => { const r = await readFile(ev.target); if (!r || !r.current()) return; const { V, Y, P } = S(); const pv = SN.importer.previewJSON(V, Y, P, SN.importer.decodeText(r.u8)); A.set({ preview: pv.error ? pv : Object.assign({}, pv, { items: [], transport: [], documents: [] }) }); const el = $('#preview'); if (el) el.innerHTML = A.previewHTML(); });
     $('#f-prev').addEventListener('change', async (ev) => {
-      const r = await readFile(ev.target); if (!r) return; const { V, Y, P } = S();
-      try { const parsed = await SN.medical.parseForm(r.u8); const ys = parsed.rows.map((x) => x.date && +x.date.slice(0, 4)).filter(Boolean);
+      const r = await readFile(ev.target); if (!r || !r.current()) return; const { V, Y, P } = S();
+      try { const parsed = await SN.medical.parseForm(r.u8); if (!r.current()) return; const ys = parsed.rows.map((x) => x.date && +x.date.slice(0, 4)).filter(Boolean);
         const same = ys.filter((y) => y === Y).length;
         if (same && same >= ys.length / 2) { A.set({ preview: SN.importer.previewForm(V, Y, P, parsed) }); $('#preview').innerHTML = A.previewHTML(); return; }
         const n = A.mutate('去年の病院・薬局の名前を覚える', () => SN.importer.learnPayees(V, parsed), { year: false }); A.render(); A.toast('去年の病院・薬局など ' + n + '件を覚えました。入れるときに候補に出ます');
-      } catch (e) { A.set({ preview: { items: [], error: e.message } }); $('#preview').innerHTML = A.previewHTML(); }
+      } catch (e) { if (!r.current()) return; A.set({ preview: { items: [], error: e.message } }); $('#preview').innerHTML = A.previewHTML(); }
     });
     G.addEventListener('beforeunload', (ev) => { if (A.isDirty() && S().V) { A.saveNow(); ev.preventDefault(); ev.returnValue = ''; } });
     const v = A.loadLocal();
